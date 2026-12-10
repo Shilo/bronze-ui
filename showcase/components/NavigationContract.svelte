@@ -1,14 +1,15 @@
 <script>
   import { edgeFade, stickyFade } from '@shilo/bronze-ui/svelte';
-  let horizontal = $state('One'), filled = $state('Left'), vertical = $state('A'), pressed = $state(0), moreOpen = $state(false);
+  let checked = $state('Radio A'), horizontal = $state('One'), filled = $state('Left'), vertical = $state('A'), pressed = $state(0), moreOpen = $state(false);
   const rows = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 </script>
 
 <section aria-label="Navigation contracts" class="nav-contract">
   <div role="tablist" aria-label="Horizontal contract tabs" class="nav-row">
-    {#each ['One', 'Two', 'Three'] as t}<button type="button" class="bu-action" data-variant="tab" role="tab" aria-selected={horizontal === t} tabindex={horizontal === t ? 0 : -1} onclick={() => horizontal = t}>{t}</button>{/each}
+    {#each ['One', 'Two', 'Three'] as t}<button type="button" class="bu-action" data-variant="tab" role="tab" aria-selected={horizontal === t} tabindex={horizontal === t ? 0 : -1} data-changed={t === 'Three' ? '' : undefined} onclick={() => horizontal = t}>{t}</button>{/each}
     <button type="button" class="bu-action" data-variant="tab" role="tab" aria-selected="false" tabindex="-1" disabled>Off</button>
   </div>
+  <div class="bu-tabs" role="tablist" aria-label="Classic contract tabs" data-testid="classic-tabs"><button type="button" role="tab" aria-selected="true">Plain</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-changed>Edited</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-changed="false">Unedited</button></div>
   <div role="tablist" aria-label="Filled contract tabs" class="nav-row nav-fill">
     {#each ['Left', 'Middle', 'Right'] as t}<button type="button" class="bu-action" data-variant="tab" role="tab" aria-selected={filled === t} tabindex={filled === t ? 0 : -1} onclick={() => filled = t}><span class="bu-tab-label"><span class="bu-tab-text" data-text={t}>{t}</span></span></button>{/each}
   </div>
@@ -22,6 +23,13 @@
     <button type="button" class="bu-tile" data-selected aria-pressed="false"><span class="bu-tile-art"></span><span class="bu-tile-label">Viewed tile</span></button>
     <button type="button" class="bu-tile" data-variant="add" onclick={() => pressed++}><span class="bu-tile-label">New</span></button>
     <output data-testid="tile-presses">{pressed}</output>
+  </div>
+  <div class="nav-tiles" role="radiogroup" aria-label="Radio tiles" data-testid="radio-tile-contract">
+    {#each ['Radio A', 'Radio B'] as t}<button type="button" class="bu-tile" role="radio" aria-checked={checked === t} tabindex={checked === t ? 0 : -1} onclick={() => checked = t}><span class="bu-tile-art"></span><span class="bu-tile-label">{t}</span></button>{/each}
+  </div>
+  <div class="nav-tiles" data-testid="radio-single-contract">
+    <div role="radiogroup" aria-label="Dim radio"><button type="button" class="bu-tile" role="radio" aria-checked="true" data-dim aria-label="Radio dim"><span class="bu-tile-art"></span><span class="bu-tile-label">Radio dim</span></button></div>
+    <div role="radiogroup" aria-label="Action radio"><button type="button" class="bu-action" data-variant="tile" role="radio" aria-checked="true">Radio action</button></div>
   </div>
   <div class="nav-tiles" data-testid="tile-status-contract">
     <div class="nav-tile-wrap"><button type="button" class="bu-tile" aria-pressed="false" aria-label="Look tile, needs a look"><span class="bu-tile-art"></span><span class="bu-tile-label">Look tile</span><span class="bu-tile-status" data-tone="warning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20z" fill="none" stroke="currentColor" /></svg></span></button><button type="button" class="bu-tile-more" aria-haspopup="menu" aria-expanded={moreOpen} aria-label="More options for Look tile" onclick={() => moreOpen = !moreOpen}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.5" fill="currentColor" /><circle cx="12" cy="12" r="1.5" fill="currentColor" /><circle cx="12" cy="19" r="1.5" fill="currentColor" /></svg></button></div>

@@ -2,7 +2,7 @@
 :is([class^="bu-"],[class*=" bu-"]),:is([class^="bu-"],[class*=" bu-"]) *{box-sizing:border-box}
 .bu-btn,.bu-action,.bu-input,.bu-unit input,.bu-color,.bu-swatch,.bu-row,.bu-select,.bu-tabs button{font:inherit;color:inherit}
 :where(.bu-btn,.bu-action,.bu-row,.bu-swatch){cursor:pointer}
-:where(.bu-focus,.bu-action,.bu-select,.bu-btn,.bu-input,.bu-unit input,.bu-check input,.bu-color,.bu-row,.bu-swatch,.bu-tabs button,.bu-details summary):focus-visible{outline:2px solid var(--bu-focus);outline-offset:var(--bu-focus-offset,3px)}
+:where(.bu-focus,.bu-action,.bu-select,.bu-btn,.bu-input,.bu-unit input,.bu-check input,.bu-color,.bu-row,.bu-swatch,.bu-tabs button,.bu-details summary,.bu-frame):focus-visible{outline:2px solid var(--bu-focus);outline-offset:var(--bu-focus-offset,3px)}
 :where(.bu-btn,.bu-input,.bu-unit input,.bu-check input):disabled{opacity:.5;cursor:not-allowed}
 :is(.bu-btn,.bu-notice,.bu-choice-group,.bu-badge,.bu-steps) svg{flex:none;width:20px;height:20px;stroke-width:1.6}
 .bu-muted { color: var(--bu-muted); } .bu-small { font-size: var(--bu-small); } .bu-number { font-variant-numeric: tabular-nums; }
@@ -15,8 +15,8 @@
 .bu-action:hover:not(:disabled):not([aria-disabled=true]):not(:has(> input:disabled)) { background-color:var(--bu-action-hover); }
 .bu-action:is(:disabled,[aria-disabled=true]) { opacity:.42; cursor:not-allowed; }
 /* Pressed: one tint over whatever the action already shows (quiet, outlined, field or primary), so every variant answers a press. */
-:is(.bu-action,.bu-tile,.bu-tile-more,select:is(.bu-input,.bu-select)):active:not(:disabled):not([aria-disabled=true]):not(:has(> input:disabled)) { background-image:linear-gradient(var(--bu-action-press),var(--bu-action-press)); }
-.bu-action:is([aria-pressed=true],[aria-selected=true]) { color:var(--bu-accent); }
+:is(.bu-action,.bu-tile,.bu-tile-more,.bu-frame,select:is(.bu-input,.bu-select)):active:not(:disabled):not([aria-disabled=true]):not(:has(> input:disabled)) { background-image:linear-gradient(var(--bu-action-press),var(--bu-action-press)); }
+.bu-action:is([aria-pressed=true],[aria-selected=true],[aria-checked=true]) { color:var(--bu-accent); }
 .bu-action[data-variant=primary] { font-weight:600; }
 .bu-action[data-variant=primary] svg { fill:none; stroke:currentColor; }
 .bu-action:is([data-variant=outline],[data-variant=tile],[data-variant=field]) { color:var(--bu-text); }
@@ -25,12 +25,12 @@
 .bu-action[data-variant=field] { border:1px solid var(--bu-border); background:var(--bu-field); }
 .bu-action:is([data-variant=outline],[data-variant=tile],[data-variant=field]):hover:not(:disabled):not([aria-disabled=true]):not(:has(> input:disabled)) { border-color:var(--bu-border); background-color:var(--bu-hover); }
 .bu-action:is([data-active=""],[data-active=true]):not([data-variant=primary]) { color:var(--bu-accent); }
-:is(.bu-btn,.bu-action:is([data-variant=outline],[data-variant=tile],[data-variant=field]))[aria-pressed=true] { color:var(--bu-accent); border-color:var(--bu-accent); background-color:var(--bu-selected); }
+:is(.bu-btn[aria-pressed=true],.bu-action:is([data-variant=outline],[data-variant=tile],[data-variant=field]):is([aria-pressed=true],[aria-checked=true])) { color:var(--bu-accent); border-color:var(--bu-accent); background-color:var(--bu-selected); }
 .bu-action[data-variant=row] { border:1px solid transparent; }
-.bu-action[data-variant=row][aria-pressed=true] { border-color:var(--bu-row-stroke); background-color:var(--bu-row-selected); }
-.bu-action[data-variant=direction][aria-pressed=true] { background-color:var(--bu-direction-selected); }
+.bu-action[data-variant=row]:is([aria-pressed=true],[aria-checked=true]) { border-color:var(--bu-row-stroke); background-color:var(--bu-row-selected); }
+.bu-action[data-variant=direction]:is([aria-pressed=true],[aria-checked=true]) { background-color:var(--bu-direction-selected); }
 /* Hover feedback keeps the selected label; host retains control geometry. */
-.bu-action:is([data-variant=outline],[data-variant=tile],[data-variant=field])[aria-pressed=true]:hover:not(:disabled):not([aria-disabled=true]):not(:has(> input:disabled)) { background-color:var(--bu-hover); border-color:var(--bu-border); }
+.bu-action:is([data-variant=outline],[data-variant=tile],[data-variant=field]):is([aria-pressed=true],[aria-checked=true]):hover:not(:disabled):not([aria-disabled=true]):not(:has(> input:disabled)) { background-color:var(--bu-hover); border-color:var(--bu-border); }
 
 .bu-btn { color:var(--bu-text); display: inline-flex; align-items: center; justify-content: center; gap: var(--bu-space-2); min-height: var(--bu-control); padding: 10px 16px; border: 1px solid var(--bu-border); border-radius: var(--bu-radius-control); background: var(--bu-surface); font-weight: 500; text-decoration: none; line-height: 1.25; transition: background-color var(--bu-duration); }
 .bu-btn[aria-disabled=true] { opacity:.5; cursor:not-allowed; }
@@ -207,16 +207,19 @@ textarea.bu-input { min-height:112px; resize:vertical; }
 
 @media (forced-colors:active) {
  :is(.bu-action,.bu-input,.bu-select,.bu-dialog-surface) { border:1px solid CanvasText; }
- .bu-action:is([aria-pressed=true],[aria-selected=true],[data-active=""],[data-active=true]) { outline:2px solid Highlight; }
+ .bu-action:is([aria-pressed=true],[aria-selected=true],[aria-checked=true],[data-active=""],[data-active=true]),.bu-action[data-variant=tab][aria-current]:where(:not([aria-current=false])) { outline:2px solid Highlight; }
 }
 
 /* Underlined navigation without imposing the host's spacing or target size. */
 .bu-action[data-variant=tab] { border-radius:0; border-bottom:var(--bu-tab-stroke,1px) solid transparent; }
 .bu-action[data-variant=tab]:is([aria-pressed=true],[aria-selected=true]) { border-bottom-color:var(--bu-accent); font-weight:600; }
+/* Section index: links styled as tabs, the current one marked by aria-current (location or true) instead of selection. */
+.bu-action[data-variant=tab] { text-decoration:none; }
+.bu-action[data-variant=tab][aria-current]:where(:not([aria-current=false])) { color:var(--bu-accent); border-bottom-color:var(--bu-accent); font-weight:600; }
 /* A tab that fills its row (no dead gaps between targets) wraps its content in .bu-tab-label, which carries the underline. */
 .bu-action[data-variant=tab]:has(> .bu-tab-label) { display:inline-flex; border-bottom:0; align-items:stretch; }
 .bu-tab-label { display:inline-flex; align-self:stretch; align-items:center; gap:inherit; border-bottom:var(--bu-tab-stroke,1px) solid transparent; }
-.bu-action[data-variant=tab]:is([aria-pressed=true],[aria-selected=true]) > .bu-tab-label { border-bottom-color:var(--bu-accent); }
+.bu-action[data-variant=tab]:is([aria-pressed=true],[aria-selected=true]) > .bu-tab-label,.bu-action[data-variant=tab][aria-current]:where(:not([aria-current=false])) > .bu-tab-label { border-bottom-color:var(--bu-accent); }
 /* Tab text keeps its selected (bold) width at rest, so selecting a tab never resizes it or shifts its neighbors. The
    reserved copy comes from data-text and is hidden from assistive technology. */
 .bu-tab-text { display:inline-flex; flex-direction:column; align-items:center; }
@@ -248,22 +251,22 @@ textarea.bu-input { min-height:112px; resize:vertical; }
 .bu-tile-label { max-width:100%; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .bu-tile-check { position:absolute; top:5px; right:6px; line-height:0; color:var(--bu-accent); }
 .bu-tile-check > svg { width:14px; height:14px; }
-.bu-tile[aria-pressed=true] { color:var(--bu-accent); border-color:var(--bu-accent); background:var(--bu-selected); }
+.bu-tile:is([aria-pressed=true],[aria-checked=true]) { color:var(--bu-accent); border-color:var(--bu-accent); background:var(--bu-selected); }
 .bu-tile[data-variant=empty] { color:var(--bu-muted); border-style:dashed; }
-.bu-tile[data-variant=empty][aria-pressed=true] { color:var(--bu-accent); border-style:solid; }
+.bu-tile[data-variant=empty]:is([aria-pressed=true],[aria-checked=true]) { color:var(--bu-accent); border-style:solid; }
 .bu-tile[data-variant=add] { background:var(--bu-outline); }
 .bu-tile:hover:not(:disabled):not([aria-disabled=true]) { border-color:var(--bu-border); }
-.bu-tile[aria-pressed=true]:hover:not(:disabled):not([aria-disabled=true]),.bu-tile[data-variant=add]:hover:not(:disabled):not([aria-disabled=true]) { border-color:var(--bu-accent); color:var(--bu-accent); }
+.bu-tile:is([aria-pressed=true],[aria-checked=true]):hover:not(:disabled):not([aria-disabled=true]),.bu-tile[data-variant=add]:hover:not(:disabled):not([aria-disabled=true]) { border-color:var(--bu-accent); color:var(--bu-accent); }
 .bu-tile:is(:disabled,[aria-disabled=true]) { opacity:.42; cursor:not-allowed; }
 /* Selected for viewing or details but not toggled on (aria-pressed stays the on/off state): a plain border, no accent. */
-.bu-tile[data-selected]:not([aria-pressed=true]) { border-color:var(--bu-border); }
+.bu-tile[data-selected]:not([aria-pressed=true],[aria-checked=true]) { border-color:var(--bu-border); }
 :where(.bu-tile){cursor:pointer;font:inherit}
 .bu-tile:focus-visible{outline:2px solid var(--bu-focus);outline-offset:var(--bu-focus-offset,3px)}
 /* Not visible right now (hidden by another item, or absent from what is shown): the empty tile's dashed border and
    muted label, plus grayscale, faded art. Border and label carry it where art color cannot (dark art, color blindness).
    A selected tile keeps its accent label and border color but stays dashed. Put the reason in the accessible name. */
 .bu-tile[data-dim] { color:var(--bu-muted); border-style:dashed; }
-.bu-tile[data-dim][aria-pressed=true] { color:var(--bu-accent); }
+.bu-tile[data-dim]:is([aria-pressed=true],[aria-checked=true]) { color:var(--bu-accent); }
 .bu-tile[data-dim] > .bu-tile-art { opacity:.6; filter:grayscale(1); }
 /* Status glyph inside a tile; the host positions it and puts the status words in the tile's accessible name. */
 .bu-tile-status { line-height:0; color:var(--bu-muted); pointer-events:none; }
@@ -300,8 +303,8 @@ textarea.bu-input { min-height:112px; resize:vertical; }
 @media (forced-colors:active) {
  .bu-section-head ~ [data-bu-fade],.bu-edge-fade { -webkit-mask-image:none; mask-image:none; }
  .bu-tile { border:1px solid CanvasText; }
- .bu-tile[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-2px; }
- .bu-tile[data-selected]:not([aria-pressed=true]) { outline:1px dashed Highlight; outline-offset:-2px; }
+ .bu-tile:is([aria-pressed=true],[aria-checked=true]) { outline:2px solid Highlight; outline-offset:-2px; }
+ .bu-tile[data-selected]:not([aria-pressed=true],[aria-checked=true]) { outline:1px dashed Highlight; outline-offset:-2px; }
  .bu-action[data-variant=rail]:is([aria-current]:not([aria-current=false]),[aria-pressed=true]) > .bu-rail-label { color:Highlight; border-bottom-color:Highlight; }
  .bu-section-head[data-current] > .bu-section-title { color:Highlight; text-decoration:underline; text-underline-offset:3px; }
  .bu-tile-more { forced-color-adjust:none; color:ButtonText; background:ButtonFace; }
@@ -324,4 +327,62 @@ button.bu-gesture-track { color:var(--bu-text); }
 @media (forced-colors:active) {
  .bu-gesture-track,.bu-gesture-thumb { forced-color-adjust:none; }
  .bu-gesture-track[aria-pressed=true] { background:Highlight; color:HighlightText; }
+}
+
+/* Changed marker: a 6px accent dot 4px after a tab's label for a section whose value differs from its default.
+   Decorative only; the host says "changed" in aria-describedby. On a filled tab it joins .bu-tab-label, under its underline. */
+:is(.bu-tabs button,.bu-action[data-variant=tab]:not(:has(> .bu-tab-label)))[data-changed]:not([data-changed=false])::after,.bu-action[data-variant=tab][data-changed]:not([data-changed=false]) > .bu-tab-label::after { content:""; display:inline-block; flex:none; align-self:center; width:6px; height:6px; margin-inline-start:4px; vertical-align:middle; border-radius:50%; background:var(--bu-accent); }
+/* Recap value: a value in a line of text that jumps to where it is set. Text color, a dotted muted underline, accent on
+   hover and focus. Coarse pointers get a 44px-tall hit area from a pseudo-element, so the line keeps its height. */
+.bu-action[data-variant=value] { position:relative; padding:0 2px; border-radius:calc(var(--bu-radius-control) / 2); color:var(--bu-text); line-height:inherit; text-decoration:underline dotted var(--bu-muted); text-decoration-thickness:1px; text-underline-offset:4px; transition:color var(--bu-duration),text-decoration-color var(--bu-duration); }
+.bu-action[data-variant=value]:hover:not(:disabled):not([aria-disabled=true]):not(:has(> input:disabled)) { background-color:transparent; }
+.bu-action[data-variant=value]:is(:hover,:focus-visible):not(:disabled):not([aria-disabled=true]) { color:var(--bu-accent); text-decoration-color:currentColor; }
+.bu-action[data-variant=value] { --bu-focus-offset:2px; }
+@media (pointer:coarse) { .bu-action[data-variant=value]::before { content:""; position:absolute; inset-inline:0; top:calc(50% - var(--bu-control) / 2); height:var(--bu-control); } }
+/* Disclosure row for a closed section: title, one-line muted summary and a trailing chevron (any svg, such as a Lucide
+   chevron-down) that turns over when open. Quiet action states; the host sets the row's height and padding. */
+.bu-action[data-variant=disclosure] { display:flex; align-items:center; gap:var(--bu-space-3); width:100%; min-width:0; color:var(--bu-text); text-align:start; }
+.bu-disclosure-title { flex:none; max-width:100%; font-weight:600; overflow-wrap:anywhere; }
+.bu-disclosure-summary { flex:1; min-width:0; color:var(--bu-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bu-action[data-variant=disclosure] > svg:last-child { flex:none; width:16px; height:16px; margin-inline-start:auto; color:var(--bu-muted); transition:transform var(--bu-duration); }
+.bu-action[data-variant=disclosure][aria-expanded=true] > svg:last-child { transform:rotate(180deg); }
+/* Priced tile line: a price or note under the label. Accent when the tile is selected; data-tone=success for a free price. */
+.bu-tile-note { max-width:100%; color:var(--bu-muted); font-size:.875em; line-height:1.25; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bu-tile-note[data-tone=success] { color:var(--bu-success); }
+.bu-tile:is([aria-pressed=true],[aria-checked=true]) .bu-tile-note { color:var(--bu-accent); }
+/* Stepper: minus, a narrow number field (.bu-input, or .bu-unit with its unit label), plus, joined by shared seams.
+   Host sets widths and disables an end at its limit. */
+.bu-stepper { display:inline-flex; align-items:stretch; min-width:0; }
+.bu-stepper > * { border-radius:0; }
+.bu-stepper > * + * { margin-inline-start:-1px; }
+.bu-stepper > :first-child { border-start-start-radius:var(--bu-radius-control); border-end-start-radius:var(--bu-radius-control); }
+.bu-stepper > :last-child { border-start-end-radius:var(--bu-radius-control); border-end-end-radius:var(--bu-radius-control); }
+.bu-stepper > :is(:focus-visible,:focus-within) { position:relative; z-index:1; }
+.bu-stepper :is(input.bu-input,.bu-unit input) { text-align:center; font-variant-numeric:tabular-nums; -moz-appearance:textfield; appearance:textfield; }
+.bu-stepper input::-webkit-inner-spin-button,.bu-stepper input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+/* Frame strip: small pixel-art frames as a radio group. Cells use the tile border; the checked one the accent border and
+   selected fill. Scrolls sideways (pair with .bu-edge-fade data-axis=x); 5px padding keeps focus rings unclipped. */
+.bu-frame-strip { display:flex; gap:var(--bu-space-1); padding:5px; overflow-x:auto; overscroll-behavior-x:contain; }
+.bu-frame { flex:none; display:grid; place-items:center; min-width:0; padding:0; color:var(--bu-text); border:1px solid var(--bu-rim); border-radius:var(--bu-radius-control); background:var(--bu-tile); font:inherit; cursor:pointer; }
+.bu-frame > :is(img,canvas) { display:block; width:100%; height:100%; object-fit:contain; image-rendering:pixelated; }
+.bu-frame:hover:not(:disabled):not([aria-disabled=true]) { border-color:var(--bu-border); }
+.bu-frame[aria-checked=true] { border-color:var(--bu-accent); background-color:var(--bu-selected); }
+.bu-frame[aria-checked=true]:hover:not(:disabled):not([aria-disabled=true]) { border-color:var(--bu-accent); }
+.bu-frame:is(:disabled,[aria-disabled=true]) { opacity:.42; cursor:not-allowed; }
+/* Description field: a frame with the field's border, background and focus ring around a borderless textarea and an
+   inner footer row (reference image, character count, small actions). */
+.bu-input-frame { color:var(--bu-text); min-width:0; border:1px solid var(--bu-border); border-radius:var(--bu-radius-control); background:var(--bu-field); }
+.bu-input-frame:has(> .bu-input:focus-visible) { outline:2px solid var(--bu-focus); outline-offset:var(--bu-focus-offset,3px); }
+.bu-input-frame > .bu-input { display:block; border:0; border-radius:inherit; background:transparent; box-shadow:none; outline:none; }
+.bu-input-frame:has(> .bu-input[aria-invalid=true]) { border-color:var(--bu-danger); box-shadow:inset 3px 0 var(--bu-danger); }
+.bu-input-frame:has(> .bu-input[readonly]) { border-style:dashed; }
+.bu-input-frame:has(> .bu-input:disabled) { opacity:.5; }
+.bu-input-frame > .bu-input:disabled { opacity:1; }
+.bu-input-foot { display:flex; align-items:center; flex-wrap:wrap; gap:var(--bu-space-1); color:var(--bu-muted); font-size:var(--bu-small); font-variant-numeric:tabular-nums; }
+@media (forced-colors:active) {
+ :is(.bu-tabs button,.bu-action[data-variant=tab]:not(:has(> .bu-tab-label)))[data-changed]:not([data-changed=false])::after,.bu-action[data-variant=tab][data-changed]:not([data-changed=false]) > .bu-tab-label::after { forced-color-adjust:none; background:CanvasText; }
+ .bu-action[data-variant=value] { border:0; }
+ .bu-action[data-variant=value]:is(:hover,:focus-visible) { color:Highlight; }
+ .bu-frame,.bu-input-frame { border-color:CanvasText; }
+ .bu-frame[aria-checked=true] { outline:2px solid Highlight; outline-offset:-2px; }
 }

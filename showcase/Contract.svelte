@@ -1,6 +1,7 @@
 <script>
 import {ChoiceGroup,Dialog,Help,Field,Notice,SegmentedControl,fitSelects} from '@shilo/bronze-ui/svelte';
 import NavigationContract from './components/NavigationContract.svelte';
+import CreationPanel from './components/CreationPanel.svelte';
 let busy=$state(false),regionToast=$state(false);
 let notificationDismissals=$state(0),notificationActivations=$state(0);
 let open=$state(false),target=$state(),value=$state(),submits=$state(0);
@@ -49,6 +50,7 @@ const appearanceVariants = ["primary", "outline", "tile", "field", "row", "direc
 <dialog class="bu-dialog-surface contract-dialog" bind:this={surface} aria-label="Opaque host dialog"><p>The host owns this dialog's size and padding.</p><button type="button" class="bu-action compact-action" data-variant="outline" onclick={() => surface.close()}>Close review</button></dialog>
 </section>
 <NavigationContract />
+<section aria-label="Creation contracts" class="creation-contract"><CreationPanel /></section>
 <section aria-label="Active action contract" class="bu-stack">
 <button type="button" class="bu-action compact-action" data-variant="quiet" data-active="true">Active quiet</button>
 <button type="button" class="bu-action compact-action" data-variant="outline" data-active="true">Active outline</button>
@@ -81,6 +83,7 @@ const appearanceVariants = ["primary", "outline", "tile", "field", "row", "direc
 </form></main>
 
 <style>
+.creation-contract { max-width:420px; padding:16px; color:var(--bu-text); background:var(--bu-surface); font:16px/1.5 system-ui; }
 .character-control-sample { max-width:360px; margin-block:8px; padding:12px; color:var(--bu-text); background:var(--bu-surface); font-family:var(--bu-font); }
 .character-control-sample > p { margin:0 0 6px; font-weight:600; }
 :global(.bu-toast.contract-toast) { position:relative; inset:auto; transform:none; width:min(480px,100%); max-width:100%; }

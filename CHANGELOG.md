@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.17
+
+- Select radio tiles on `aria-checked=true`: `.bu-tile` and the `outline`, `tile`, `field`, `row` and `direction` action variants now treat it like `aria-pressed=true` for color, border, fill, hover, dim, `data-selected` and forced colors. Existing `aria-pressed` users are unchanged.
+- Add the section index: links with `.bu-action[data-variant=tab]` mark the current one with `aria-current` (`location` or `true`) exactly like a selected tab, without link underlines. Tabs keep their underline and focus ring.
+- Add `data-changed` to `.bu-tabs` buttons, tabs and index links: a 6px accent dot 4px after the label for a section that differs from its default (CanvasText in forced colors). Decorative; describe the change with `aria-describedby`.
+- Add `.bu-tile-note`, a muted second tile line for a price or note with tabular numbers, accent on a selected tile and `data-tone="success"` for a free price.
+- Add `.bu-action[data-variant=value]`, a pressable value in a line of text with a dotted muted underline, accent hover and focus, and a 44px-tall hit area on coarse pointers that leaves the line unchanged.
+- Add `.bu-action[data-variant=disclosure]` with `.bu-disclosure-title` and `.bu-disclosure-summary`: a full-width closed-section row whose trailing chevron turns over on `aria-expanded=true`.
+- Add `.bu-stepper`, a joined minus, number field (`.bu-unit` or `.bu-input`) and plus group with shared seams and hidden native spin buttons.
+- Add `.bu-frame-strip` and `.bu-frame`, a sideways-scrolling radio strip of pixelated frames with the tile border and an accent checked frame.
+- Add `.bu-input-frame` and `.bu-input-foot`, a field frame around a borderless textarea and a muted inner footer, ringed only while the textarea has focus.
+
 ## 0.3.16
 
 - Add a compact inline notice, `.bu-notice[data-size=compact]` (and `size="compact"` on `Notice`): 8px by 12px padding, control corners, the 3px tone stripe, an opaque 8% tone tint, 14px text and a 16px icon centered on the first line. It replaces host-made inline notices so sheets and toasts share one notice look.
