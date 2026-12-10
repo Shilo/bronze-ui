@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.18
+
+- Select tiles and tile-like actions on `aria-checked=true` only for `role=radio`. In 0.3.17 a checked checkbox tile or a checked menu radio row also took the selected accent and fill, which changed hosts that style those themselves. Specificity is unchanged.
+
 ## 0.3.17
 
 - Select radio tiles on `aria-checked=true`: `.bu-tile` and the `outline`, `tile`, `field`, `row` and `direction` action variants now treat it like `aria-pressed=true` for color, border, fill, hover, dim, `data-selected` and forced colors. Existing `aria-pressed` users are unchanged.

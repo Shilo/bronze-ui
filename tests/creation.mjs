@@ -30,6 +30,19 @@ for (const engine of engines) {
       await page.mouse.move(0, 0);
       assert.deepEqual(await style(page.getByRole('radio', { name: 'Radio dim' }), 'borderTopStyle', 'color', 'borderTopColor'), ['dashed', accent, accent], 'a checked dim tile keeps its accent but stays dashed');
       assert.deepEqual(await style(page.getByRole('radio', { name: 'Radio action' }), 'color', 'borderTopColor'), [accent, accent], 'tile-like actions select on aria-checked');
+      // Only radios: a checked checkbox tile or menu radio row keeps the host's own look.
+      const others = await page.evaluate(() => {
+        const add = html => { const d = document.createElement('div'); d.innerHTML = html; document.body.append(d); return d.firstElementChild; };
+        const box = add('<button class="bu-tile" role="checkbox" aria-checked="true" data-selected>Box</button>');
+        const row = add('<button class="bu-action" data-variant="row" role="menuitemradio" aria-checked="true">Row</button>');
+        const plainRow = add('<button class="bu-action" data-variant="row">Plain</button>');
+        const out = [getComputedStyle(box).borderTopColor, getComputedStyle(row).backgroundColor, getComputedStyle(plainRow).backgroundColor, getComputedStyle(row).color];
+        for (const e of [box, row, plainRow]) e.parentElement.remove();
+        return out;
+      });
+      assert.notEqual(others[0], accent, 'a checked checkbox tile is not drawn as selected');
+      assert.equal(others[1], others[2], 'a checked menu radio row gets no selected fill');
+      assert.notEqual(others[3], accent, 'a checked menu radio action keeps its text color');
 
       // Section index: links look like tabs, aria-current marks the current one, no link underline, visible focus.
       const index = page.getByRole('navigation', { name: 'Sections' });
