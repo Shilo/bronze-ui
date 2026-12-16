@@ -88,7 +88,7 @@ The optional Notice indicator snippet replaces the leading tone icon inside a de
 
 `Ring` is the one circular progress indicator. `<Ring />` spins; `<Ring value={37} />` shows a share from 0 to 100, and 0 is an empty waiting ring. `size` sets the square in px (default 20) and the stroke follows it. It is drawn as vector strokes at the display's own resolution: the track stays still and only the arc turns. Reduced motion stops the arc. It is decorative, so keep the status in nearby text.
 
-Without Svelte, write the same markup: `<svg class="bu-ring" data-spin width="20" height="20" viewBox="0 0 20 20" stroke-width="2" aria-hidden="true"><circle class="bu-ring-track" cx="10" cy="10" r="8.75"/><circle class="bu-ring-arc" cx="10" cy="10" r="8.75" pathLength="100"/></svg>`. Drop `data-spin` and set `stroke-dasharray="37 100"` on the arc for a share. Set `--bu-ring-arc` and `--bu-ring-track` on it for other colors; primary buttons do this already.
+Without Svelte, write the same markup: `<svg class="bu-ring" data-spin width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle class="bu-ring-track" cx="10" cy="10" r="8.75" stroke-width="2"/><circle class="bu-ring-arc" cx="10" cy="10" r="8.75" stroke-width="2" pathLength="100"/></svg>`. Drop `data-spin` and set `stroke-dasharray="37 100"` on the arc for a share. Set `--bu-ring-arc` and `--bu-ring-track` on it for other colors; primary buttons do this already.
 
 - Complete semantic dark/light pairs; no inversion filters or artwork recoloring.
 - Three roles: open scene, restrained floating controls, opaque work surfaces.

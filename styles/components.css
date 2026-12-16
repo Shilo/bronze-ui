@@ -4,7 +4,7 @@
 :where(.bu-btn,.bu-action,.bu-row,.bu-swatch){cursor:pointer}
 :where(.bu-focus,.bu-action,.bu-select,.bu-btn,.bu-input,.bu-unit input,.bu-check input,.bu-color,.bu-row,.bu-swatch,.bu-tabs button,.bu-details summary,.bu-frame):focus-visible{outline:2px solid var(--bu-focus);outline-offset:var(--bu-focus-offset,3px)}
 :where(.bu-btn,.bu-input,.bu-unit input,.bu-check input):disabled{opacity:.5;cursor:not-allowed}
-:is(.bu-btn,.bu-notice,.bu-choice-group,.bu-badge,.bu-steps) svg{flex:none;width:20px;height:20px;stroke-width:1.6}
+:is(.bu-btn,.bu-notice,.bu-choice-group,.bu-badge,.bu-steps) svg:where(:not(.bu-ring)){flex:none;width:20px;height:20px;stroke-width:1.6}
 .bu-muted { color: var(--bu-muted); } .bu-small { font-size: var(--bu-small); } .bu-number { font-variant-numeric: tabular-nums; }
 .bu-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .bu-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--bu-space-2); }
@@ -133,7 +133,8 @@ textarea.bu-input { min-height:112px; resize:vertical; }
 .bu-progress { width:100%; height:8px; border:0; border-radius:4px; overflow:hidden; accent-color:var(--bu-accent); background:var(--bu-line); }
 .bu-progress::-webkit-progress-bar { background:var(--bu-line); } .bu-progress::-webkit-progress-value { background:var(--bu-accent); } .bu-progress::-moz-progress-bar { background:var(--bu-accent); }
 /* Vector circles: a still track under an arc that turns by itself. Without data-spin, stroke-dasharray="<percent> 100" draws a share. */
-.bu-ring { --bu-ring-arc:var(--bu-accent); --bu-ring-track:color-mix(in srgb,var(--bu-muted) 45%,transparent); display:inline-block; flex:none; fill:none; vertical-align:middle; }
+.bu-ring { --bu-ring-arc:var(--bu-accent); --bu-ring-track:color-mix(in srgb,var(--bu-muted) 45%,transparent); display:inline-block; flex:none; vertical-align:middle; }
+.bu-ring > circle { fill:none; }
 .bu-ring-track { stroke:var(--bu-ring-track); }
 .bu-ring-arc { stroke:var(--bu-ring-arc); transform:rotate(-90deg); transform-origin:center; }
 .bu-ring[data-spin] > .bu-ring-arc { stroke-dasharray:27 73; stroke-linecap:round; animation:bu-spin 1.2s linear infinite; }

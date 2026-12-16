@@ -22,7 +22,7 @@ const appearanceVariants = ["primary", "outline", "tile", "field", "row", "direc
 <section id="appearance" aria-label="Appearance-only contracts" class="appearance-contract">
 <hr class="bu-separator" data-testid="separator-contract" />
 <h2>Host-sized appearance recipes</h2>
-<div data-testid="ring-contract">{#each [12,16,20,28] as size (size)}<Ring {size} /><Ring {size} value={0} /><Ring {size} value={37} /><Ring {size} value={120} />{/each}</div><button type="button" class="bu-action compact-action" data-variant="primary" data-testid="primary-ring"><Ring size={16} /> Preparing</button>
+<div data-testid="ring-contract" class="host-icons bu-choice-group">{#each [12,16,20,28] as size (size)}<Ring {size} /><Ring {size} value={0} /><Ring {size} value={37} /><Ring {size} value={120} />{/each}</div><button type="button" class="bu-action compact-action" data-variant="primary" data-testid="primary-ring"><Ring size={16} /> Preparing</button>
 <div style="color:#121212;background:#fff" data-testid="hostile-foreground">{#each ['outline','tile','field'] as variant}<button type="button" class="bu-action compact-action" data-variant={variant}>Hostile {variant}</button>{/each}</div>
 <p>These compact dimensions belong to this fixture, without importing base.css.</p>
 {#each appearanceVariants as variant}
@@ -83,6 +83,7 @@ const appearanceVariants = ["primary", "outline", "tile", "field", "row", "direc
 </form></main>
 
 <style>
+.host-icons :global(svg) { fill:red; stroke-width:9px; }
 .creation-contract { max-width:420px; padding:16px; color:var(--bu-text); background:var(--bu-surface); font:16px/1.5 system-ui; }
 .character-control-sample { max-width:360px; margin-block:8px; padding:12px; color:var(--bu-text); background:var(--bu-surface); font-family:var(--bu-font); }
 .character-control-sample > p { margin:0 0 6px; font-weight:600; }

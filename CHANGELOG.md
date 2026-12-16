@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- Keep the `Ring` stroke and fill on its circles, so a host rule that styles every `svg` icon cannot thin or fill it, and leave rings out of the shared icon sizes so `size` holds in notices, buttons and pages with `base.css`.
+
 ## 0.4.0
 
 - Add `Ring`, the one spinner and circular progress indicator, drawn as vector strokes with a still track and a round-capped arc that turns by itself. It is sharp at every size and pixel density, unlike the rotated gradient it replaces, and the stroke follows its `size`.

@@ -163,12 +163,13 @@ for (const engine of engines) {
       await page.goto(base + "contract.html");
       for (const theme of ["dark","light"]) {
         await page.evaluate(theme => document.documentElement.dataset.theme = theme,theme);
-        const rings = await page.getByTestId("ring-contract").locator(".bu-ring").evaluateAll(elements => elements.map(element => { const box = element.getBoundingClientRect(), arc = getComputedStyle(element.querySelector(".bu-ring-arc")), track = getComputedStyle(element.querySelector(".bu-ring-track")); return {width:box.width,height:box.height,dash:arc.strokeDasharray,arc:arc.stroke,track:track.stroke,name:arc.animationName,duration:arc.animationDuration,still:getComputedStyle(element).animationName === "none" && track.animationName === "none"}; }));
+        const rings = await page.getByTestId("ring-contract").locator(".bu-ring").evaluateAll(elements => elements.map(element => { const box = element.getBoundingClientRect(), arc = getComputedStyle(element.querySelector(".bu-ring-arc")), track = getComputedStyle(element.querySelector(".bu-ring-track")); return {width:box.width,height:box.height,stroke:parseFloat(arc.strokeWidth),fill:arc.fill,dash:arc.strokeDasharray,arc:arc.stroke,track:track.stroke,name:arc.animationName,duration:arc.animationDuration,still:getComputedStyle(element).animationName === "none" && track.animationName === "none"}; }));
         assert.equal(rings.length,16);
         for (const [index,ring] of rings.entries()) {
           const size = [12,16,20,28][Math.floor(index / 4)],kind = index % 4;
           assert.equal(ring.width,size); assert.equal(ring.height,size);
           assert.notEqual(ring.arc,ring.track); assert.notEqual(ring.arc,"none");
+          assert.equal(ring.stroke,.75 + size / 16,"host svg rules leave the stroke alone"); assert.equal(ring.fill,"none");
           assert.ok(ring.still,"only the arc turns");
           assert.deepEqual(ring.dash.match(/[\d.]+/g)?.map(Number) ?? [],[[27,73],[0,100],[37,100],[]][kind]);
           assert.equal(ring.name,kind ? "none" : "bu-spin"); if (!kind) assert.equal(ring.duration,"1.2s");
