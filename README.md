@@ -126,4 +126,4 @@ Pull requests run checks, package validation, build and offline browser tests. M
 
 ## License and attribution
 
-MIT © 2026 Shilo. Originated in [PixelDoll](https://github.com/Shilo/PixelDoll). Lucide/Feather and demo-media provenance are documented in [NOTICE.md](NOTICE.md). Showcase artwork is not part of the reusable theme package.
+MIT © 2026 Shilo. Originated in [PixelDoll](https://github.com/Shilo/PixelDoll). Lucide/Feather and demo-media provenance are documented in [NOTICE.md](NOTICE.md). Showcase artwork is not part of the reusable theme package. See also [Terms & privacy](https://github.com/Shilo/Shilo/blob/main/TERMS.md).

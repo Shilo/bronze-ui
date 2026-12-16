@@ -164,7 +164,7 @@
       <section class="specimen"><h2>Help & account</h2><div class="bu-actions"><span>Frame padding</span><Help label="Frame padding help" text="The frame leaves space for motion and equipment. You can hover this text, focus the help button, or tap it. Escape dismisses it." /></div><Field label="API token sample" hint="Disabled example. Never enter a real token in this showcase.">{#snippet children(attrs)}<input {...attrs} class="bu-input" type="password" value="sample-only" disabled autocomplete="off" />{/snippet}</Field><Notice tone="warning" title="Account not connected">Account and paid workflows remain in the production app.</Notice></section>
     </div>
     {/if}
-    <footer class="catalog-footer bu-small bu-muted">Owned CSS · native controls · shared Svelte behaviors <a href="https://github.com/Shilo/bronze-ui">GitHub · MIT</a></footer>
+    <footer class="catalog-footer bu-small bu-muted">Owned CSS · native controls · shared Svelte behaviors <span><a href="https://github.com/Shilo/bronze-ui">GitHub · MIT</a> · <a href="NOTICE.txt" target="_blank" rel="noopener">Notices</a> · <a href="https://github.com/Shilo/Shilo/blob/main/TERMS.md" target="_blank" rel="noopener">Terms & privacy</a></span></footer>
   </div>
   {/if}
 </main>
