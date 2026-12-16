@@ -1,5 +1,5 @@
 <script>
-import {ChoiceGroup,Dialog,Help,Field,Notice,SegmentedControl,fitSelects} from '@shilo/bronze-ui/svelte';
+import {ChoiceGroup,Dialog,Help,Field,Notice,Ring,SegmentedControl,fitSelects} from '@shilo/bronze-ui/svelte';
 import NavigationContract from './components/NavigationContract.svelte';
 import CreationPanel from './components/CreationPanel.svelte';
 let busy=$state(false),regionToast=$state(false);
@@ -22,7 +22,7 @@ const appearanceVariants = ["primary", "outline", "tile", "field", "row", "direc
 <section id="appearance" aria-label="Appearance-only contracts" class="appearance-contract">
 <hr class="bu-separator" data-testid="separator-contract" />
 <h2>Host-sized appearance recipes</h2>
-<div data-testid="ring-contract">{#each [18,20,24] as size (size)}<span class="bu-ring" style:width="{size}px" style:height="{size}px" style:--p="37" aria-hidden="true"></span><span class="bu-ring spin" style:width="{size}px" style:height="{size}px" aria-hidden="true"></span>{/each}</div>
+<div data-testid="ring-contract">{#each [12,16,20,28] as size (size)}<Ring {size} /><Ring {size} value={0} /><Ring {size} value={37} /><Ring {size} value={120} />{/each}</div><button type="button" class="bu-action compact-action" data-variant="primary" data-testid="primary-ring"><Ring size={16} /> Preparing</button>
 <div style="color:#121212;background:#fff" data-testid="hostile-foreground">{#each ['outline','tile','field'] as variant}<button type="button" class="bu-action compact-action" data-variant={variant}>Hostile {variant}</button>{/each}</div>
 <p>These compact dimensions belong to this fixture, without importing base.css.</p>
 {#each appearanceVariants as variant}

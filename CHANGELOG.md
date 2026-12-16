@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+
+- Add `Ring`, the one spinner and circular progress indicator, drawn as vector strokes with a still track and a round-capped arc that turns by itself. It is sharp at every size and pixel density, unlike the rotated gradient it replaces, and the stroke follows its `size`.
+- **Breaking:** `.bu-ring` is now an SVG recipe with `.bu-ring-track` and `.bu-ring-arc`. Use `<Ring />` for `.bu-ring.spin` and `<Ring value={n} />` for `--p`. `.bu-spinner` is removed; use `Ring`.
+
 ## 0.3.18
 
 - Select tiles and tile-like actions on `aria-checked=true` only for `role=radio`. In 0.3.17 a checked checkbox tile or a checked menu radio row also took the selected accent and fill, which changed hosts that style those themselves. Specificity is unchanged.

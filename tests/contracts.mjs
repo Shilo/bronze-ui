@@ -163,22 +163,23 @@ for (const engine of engines) {
       await page.goto(base + "contract.html");
       for (const theme of ["dark","light"]) {
         await page.evaluate(theme => document.documentElement.dataset.theme = theme,theme);
-        const rings = page.getByTestId("ring-contract").locator(".bu-ring");
-        for (const [index,ring] of (await rings.all()).entries()) {
-          const size = [18,20,24][Math.floor(index / 2)];
-          const geometry = await ring.evaluate(element => { const style = getComputedStyle(element); return {width:style.width,height:style.height,radius:style.borderRadius,mask:style.maskImage,background:style.backgroundImage,duration:style.animationDuration}; });
-          assert.equal(geometry.width,size + "px"); assert.equal(geometry.height,size + "px");
-          assert.equal(geometry.radius,"50%");
-          assert.ok(geometry.mask.includes("3.5px") && geometry.mask.includes("2.5px") && geometry.mask.includes("0.5px"),"both ring edges have antialiasing transitions");
-          assert.ok(geometry.background.includes(index % 2 ? "30%" : "37%"));
-          assert.equal(geometry.duration,index % 2 ? "1.2s" : "0s");
+        const rings = await page.getByTestId("ring-contract").locator(".bu-ring").evaluateAll(elements => elements.map(element => { const box = element.getBoundingClientRect(), arc = getComputedStyle(element.querySelector(".bu-ring-arc")), track = getComputedStyle(element.querySelector(".bu-ring-track")); return {width:box.width,height:box.height,dash:arc.strokeDasharray,arc:arc.stroke,track:track.stroke,name:arc.animationName,duration:arc.animationDuration,still:getComputedStyle(element).animationName === "none" && track.animationName === "none"}; }));
+        assert.equal(rings.length,16);
+        for (const [index,ring] of rings.entries()) {
+          const size = [12,16,20,28][Math.floor(index / 4)],kind = index % 4;
+          assert.equal(ring.width,size); assert.equal(ring.height,size);
+          assert.notEqual(ring.arc,ring.track); assert.notEqual(ring.arc,"none");
+          assert.ok(ring.still,"only the arc turns");
+          assert.deepEqual(ring.dash.match(/[\d.]+/g)?.map(Number) ?? [],[[27,73],[0,100],[37,100],[]][kind]);
+          assert.equal(ring.name,kind ? "none" : "bu-spin"); if (!kind) assert.equal(ring.duration,"1.2s");
         }
+        assert.ok(await page.getByTestId("primary-ring").evaluate(button => getComputedStyle(button).color === getComputedStyle(button.querySelector(".bu-ring-arc")).stroke),"a ring on a primary button takes its text color");
       }
       await page.emulateMedia({reducedMotion:"reduce"});
-      assert.equal(await page.getByTestId("ring-contract").locator(".spin").first().evaluate(element => getComputedStyle(element).animationName),"none");
+      assert.equal(await page.getByTestId("ring-contract").locator("[data-spin] > .bu-ring-arc").first().evaluate(element => getComputedStyle(element).animationName),"none");
       await page.close();
     }
-    console.log(engine.name() + ": circular rings preserve square geometry, soft edges, progress and reduced motion at three pixel densities");
+    console.log(engine.name() + ": vector rings keep a still track, progress and reduced motion at three pixel densities");
   } finally { await browser.close(); }
 }
 

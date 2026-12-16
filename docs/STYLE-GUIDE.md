@@ -65,7 +65,7 @@ Apple Liquid Glass inspires separation of content and controls, not optical imit
 | File | Native file input | Reachable browser picker and visible filename. A custom wrapper must not break native selection or imply an upload occurred. |
 | Lists/cards | `.bu-row`, `.bu-list-item` | South-frame thumbnail, stable item identity through filtering, selected vs worn state, empty/search states. Separate row actions from selection; do not nest buttons. |
 | Disclosure/data | Native `details`, `.bu-data`, `.bu-table`, `.bu-code` | Long text wrapping, named keyboard-scroll regions, readable identifiers. The showcase adapts the original MIT `RequestFields.svelte` with a scoped token bridge. |
-| Activity | Native progress, `.bu-spinner`, `.bu-steps` | Determinate progress only with known values; text for indeterminate and reduced-motion states. Distinguish queued, running, failed, completed, cancelled and unknown outcomes. |
+| Activity | Native progress, `Ring`, `.bu-steps` | Determinate progress only with known values; text for indeterminate and reduced-motion states. Distinguish queued, running, failed, completed, cancelled and unknown outcomes. |
 | Feedback | `Notice`, `.bu-badge`, `.bu-toast` | Severity has text/icon, not hue alone. Announce new relevant feedback, not every static showcase notice. Keep recovery information after a toast disappears. |
 | Dialog | `Dialog` / native `showModal()` | Named modality, contained keyboard focus, reachable scrolling/footer, Escape, explicit close and focus return. Return to the visible popup owner if launched from its action list. |
 | Action/API popovers | Native `popover=auto` | Light dismiss and Escape; allow Tab to leave. Native `popovertarget` supplies relationships. Do not claim menu semantics for a generic action list. |
@@ -182,7 +182,7 @@ Unlayered declarations outrank layered declarations; wrapping Bronze alone in a 
 | `.bu-section-head`, `.bu-section-title`, `.bu-section-count` | Sticky section header for one continuous list; pair with `stickyFade` |
 | `.bu-edge-fade`, `.bu-scroll-hidden`, `.bu-section-head ~ [data-bu-fade]` | Scroll-edge mask (vars from `edgeFade`), bar-less rail scrolling, and the sticky-header fade target set by `stickyFade` |
 | `.bu-notice`, `.bu-badge`, `.bu-toast` | Feedback block, inline status and toast; tone values `info` (notice/toast default), `success`, `warning`, `danger`; include readable state text |
-| `.bu-progress`, `.bu-spinner`, `.bu-steps` | Native determinate progress, labelled indeterminate indicator and ordered activity steps |
+| `.bu-progress`, `.bu-ring`, `.bu-steps` | Native determinate progress, circular spinner or share (`Ring`) beside its status text and ordered activity steps |
 | `.bu-row`, `.bu-row-label`, `.bu-list-item` | Selectable thumbnail row with flexible label; simpler divided list item |
 | `.bu-details`, `.bu-data`, `.bu-code`, `.bu-table` | Disclosure, description list, block code and data table |
 | `.bu-palette`, `.bu-swatch`, `.bu-swatch-flat`, `.bu-ramp` | Art-color group, complete swatch, host-sized swatch and ramp; `--swatch` is user artwork |

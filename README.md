@@ -86,7 +86,9 @@ Use `data-variant="quiet"` on `.bu-notice` for a transparent informational notic
 
 The optional Notice indicator snippet replaces the leading tone icon inside a decorative, nonshrinking 20 × 20px slot. Supply a noninteractive visual sized to that slot, and keep the status in the message text. Omit the snippet to retain the default icon.
 
-`.bu-ring` renders circular progress with antialiased inner and outer edges. Set `--p` to a percentage from 0 to 100, or add `spin` for an indeterminate 30% arc rotating once per 1.2 seconds. The default is 20 × 20px; hosts may size it to another square. Reduced motion stops rotation.
+`Ring` is the one circular progress indicator. `<Ring />` spins; `<Ring value={37} />` shows a share from 0 to 100, and 0 is an empty waiting ring. `size` sets the square in px (default 20) and the stroke follows it. It is drawn as vector strokes at the display's own resolution: the track stays still and only the arc turns. Reduced motion stops the arc. It is decorative, so keep the status in nearby text.
+
+Without Svelte, write the same markup: `<svg class="bu-ring" data-spin width="20" height="20" viewBox="0 0 20 20" stroke-width="2" aria-hidden="true"><circle class="bu-ring-track" cx="10" cy="10" r="8.75"/><circle class="bu-ring-arc" cx="10" cy="10" r="8.75" pathLength="100"/></svg>`. Drop `data-spin` and set `stroke-dasharray="37 100"` on the arc for a share. Set `--bu-ring-arc` and `--bu-ring-track` on it for other colors; primary buttons do this already.
 
 - Complete semantic dark/light pairs; no inversion filters or artwork recoloring.
 - Three roles: open scene, restrained floating controls, opaque work surfaces.
