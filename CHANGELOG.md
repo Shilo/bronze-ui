@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2
+
+- Keep a busy `Dialog` open through repeated Escape presses. Chromium closed it after focus left the dialog, as happens when the button that started the work becomes disabled.
+
 ## 0.4.1
 
 - Keep the `Ring` stroke and fill on its circles, so a host rule that styles every `svg` icon cannot thin or fill it, and leave rings out of the shared icon sizes so `size` holds in notices, buttons and pages with `base.css`.

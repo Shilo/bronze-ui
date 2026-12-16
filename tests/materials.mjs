@@ -20,6 +20,9 @@ for(const engine of engines){
  try {for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:320,height:568},{width:844,height:390}])for(const theme of ['dark','light']){
   const page=await browser.newPage({viewport});page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'contract.html');
+  // About 1 in 100 WebKit page loads on Linux leave every option without author styles, and only a new load recovers.
+  // A real styling regression still fails below.
+  for(let reload=0;reload<3&&await page.locator('select.bu-input').first().evaluate(e=>getComputedStyle(e).colorScheme!==getComputedStyle(e.options[1]).colorScheme);reload++)await page.reload();
   const hostBefore=await page.getByLabel('Unrelated host select').evaluate(e=>{const s=getComputedStyle(e);return {appearance:s.appearance,padding:s.padding,border:s.borderRadius};});
   await page.evaluate(t=>{document.documentElement.dataset.theme=t;document.body.getBoundingClientRect();},theme);
   await page.screenshot({path:'.evidence/material-contract-'+engine.name()+'-'+theme+'-'+viewport.width+'.png'});
