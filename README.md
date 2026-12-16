@@ -1,6 +1,6 @@
 # Bronze UI
 
-A lightweight, CSS-first theme for immersive interfaces. Warm Bronze accents, quiet surfaces, readable controls, and native light and dark modes. Built for character tools and equally usable in other focused applications.
+**Give your app a bronze finish.** A CSS theme and UI component library for game tools, character creators and other web apps, with styled buttons, forms, dialogs and notices, light and dark modes, and optional Svelte 5 components.
 
 **[Live component showcase](https://shilo.github.io/bronze-ui/)** · [Style guide](docs/STYLE-GUIDE.md) · [Releases](https://github.com/Shilo/bronze-ui/releases) · [MIT license](LICENSE)
 
