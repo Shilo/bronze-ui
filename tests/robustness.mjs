@@ -6,6 +6,19 @@ const engines = process.argv.includes('--chromium') ? [chromium] : process.argv.
 const rgb = value => value.match(/[\d.]+/g).slice(0, 3).map(Number);
 const luminance = color => rgb(color).map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((n, v, i) => n + v * [.2126, .7152, .0722][i], 0);
 const contrast = (a, b) => (Math.max(luminance(a), luminance(b)) + .05) / (Math.min(luminance(a), luminance(b)) + .05);
+// Resolve color-mix to sRGB and composite the foreground over the fill.
+function contrastPair(element, foreground) {
+  const style = getComputedStyle(element);
+  const canvas = document.createElement('canvas').getContext('2d');
+  const paint = color => {
+    canvas.fillStyle = color;
+    canvas.fillRect(0, 0, 1, 1);
+    const [r, g, b, alpha] = canvas.getImageData(0, 0, 1, 1).data;
+    return { rgb: `rgb(${r},${g},${b})`, alpha };
+  };
+  const background = paint(style.backgroundColor);
+  return { background: background.rgb, alpha: background.alpha, foreground: paint(style[foreground]).rgb, opacity: style.opacity };
+}
 for (const engine of engines) {
   const browser = await engine.launch();
   try {
@@ -21,9 +34,30 @@ for (const engine of engines) {
       for (const icon of await page.getByTestId('reset-contract').locator('svg').evaluateAll(es => es.map(e => ({ w: getComputedStyle(e).width, h: getComputedStyle(e).height })))) assert.deepEqual(icon, { w: '20px', h: '20px' });
       assert.equal(await page.getByRole('button', { name: 'Open dialog', exact: true }).evaluate(e => getComputedStyle(e).fontSize), '16px');
       const select = page.getByLabel('Compact select');
-      // Resolve color-mix to sRGB with a canvas before measuring the rendered border.
-      const boundary = await select.evaluate(e => { const s = getComputedStyle(e), c = document.createElement('canvas').getContext('2d'); const resolve = color => { c.fillStyle = color; c.fillRect(0, 0, 1, 1); const p = c.getImageData(0, 0, 1, 1).data; return `rgb(${p[0]},${p[1]},${p[2]})`; }; return { border: resolve(s.borderColor), background: resolve(s.backgroundColor) }; });
-      assert.ok(contrast(boundary.border, boundary.background) >= 3, JSON.stringify(boundary));
+      const boundary = await select.evaluate(contrastPair, 'borderColor');
+      assert.ok(contrast(boundary.foreground, boundary.background) >= 3, JSON.stringify(boundary));
+      // A price inside an unavailable action must stay readable over any host.
+      const button = page.getByRole('button', { name: 'Disabled button', exact: true });
+      await button.evaluate(el => el.dataset.variant = 'primary');
+      for (const target of [button, page.getByRole('button', { name: 'Disabled primary', exact: true })]) {
+        const estimate = await target.evaluate(contrastPair, 'color');
+        assert.equal(estimate.opacity, '1');
+        assert.equal(estimate.alpha, 255);
+        assert.ok(contrast(estimate.foreground, estimate.background) >= 4.5, JSON.stringify({ theme, estimate }));
+      }
+      const range = await page.evaluate(() => {
+        const input = document.createElement('input');
+        input.type = 'range';
+        input.style.color = 'var(--bu-accent)';
+        document.body.append(input);
+        const host = getComputedStyle(input).accentColor;
+        input.className = 'bu-range';
+        const { accentColor, color } = getComputedStyle(input);
+        input.remove();
+        return { host, accentColor, color };
+      });
+      assert.equal(range.host, 'auto', 'Component entry leaves unrelated sliders alone');
+      assert.equal(range.accentColor, range.color, 'Native slider uses the active accent');
       const quiet = page.getByLabel('Quiet select');
       assert.deepEqual(await quiet.evaluate(e => { const s = getComputedStyle(e), b = e.getBoundingClientRect(); return [s.backgroundColor, s.borderTopColor, b.width, b.height, s.fontSize]; }), ['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0)', 132, 32, '15px']);
       await quiet.selectOption('Cross-punch'); assert.equal(await quiet.inputValue(), 'Cross-punch');

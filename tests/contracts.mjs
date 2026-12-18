@@ -98,7 +98,11 @@ for (const engine of engines) {
           const resting = await style(action);
           await action.hover({ force: true });
           const hovered = await style(action);
-          assert.ok(resting.opacity < 1); assert.equal(hovered.background, resting.background);
+          if (variant === 'primary') {
+            assert.equal(resting.opacity, 1);
+            assert.notEqual(resting.background, initial.background, 'Disabled primary loses its active fill');
+          } else assert.ok(resting.opacity < 1);
+          assert.equal(hovered.background, resting.background);
           assert.equal(hovered.color, resting.color);
           await action.evaluate((el, attr) => el.removeAttribute(attr), disabled);
         }
@@ -126,7 +130,9 @@ for (const engine of engines) {
         await page.mouse.move(0, 0);
         const [n, p, d] = await Promise.all([style(normal), style(pressed), style(disabled)]);
         for (const state of [n, p, d]) { assert.equal(state.width, 160); assert.equal(state.height, 34); assert.equal(state.font, '17px'); }
-        assert.ok(d.opacity < 1); assert.equal(await disabled.isDisabled(), true);
+        if (variant === 'primary') assert.equal(d.opacity, 1);
+        else assert.ok(d.opacity < 1);
+        assert.equal(await disabled.isDisabled(), true);
         assert.equal(n.color, variant === 'primary' ? roles['on-accent'] : roles.text);
         assert.equal(p.color, variant === 'primary' ? roles['on-accent'] : roles.accent);
         if (['outline', 'tile', 'field'].includes(variant)) { assert.equal(n.border, '1px'); assert.notEqual(n.background, 'rgba(0, 0, 0, 0)'); assert.notEqual(n.background, p.background); }
