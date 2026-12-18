@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.3
+
+- Keep disabled primary actions and prices readable in both themes. Use the theme accent for native ranges with base styles or the .bu-range class.
+
 ## 0.4.2
 
 - Keep a busy `Dialog` open through repeated Escape presses. Chromium closed it after focus left the dialog, as happens when the button that started the work becomes disabled.
