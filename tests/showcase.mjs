@@ -66,6 +66,37 @@ for(const size of sizes) for(const theme of ['dark','light']) {
   await page.getByLabel('Character archive',{exact:true}).setInputFiles({name:'sample.zip',mimeType:'application/zip',buffer:Buffer.from('local filename specimen')});
   assert.match(await page.getByRole('status').last().innerText(),/sample.zip; nothing uploaded/);
   await page.getByRole('button',{name:'Library',exact:true}).click();
+  if ((size.width===1920 && theme==='dark') || (size.width===390 && theme==='light')) {
+    const tools=page.getByRole('region',{name:'Canvas tools'}), viewport=tools.getByRole('application',{name:'Frame viewport'});
+    await viewport.scrollIntoViewIfNeeded();
+    const cursor=()=>viewport.evaluate(el=>getComputedStyle(el).cursor);
+    if (size.width===1920) {
+      assert.match(await cursor(),/tool-cursor-grab-[^"]+\.png.*\bgrab$/);
+      const box=await viewport.boundingBox(), x=box.x+box.width/2, y=box.y+box.height/2;
+      await page.mouse.move(x,y);
+      await page.mouse.down();
+      assert.match(await cursor(),/tool-cursor-grabbing-[^"]+\.png.*\bgrabbing$/);
+      await page.mouse.move(x+24,y);
+      assert.equal(await tools.getByText('Offset 0, 0',{exact:true}).count(),1);
+      await page.mouse.up();
+      assert.equal(await tools.getByText('Offset 24, 0',{exact:true}).count(),1);
+    } else assert.equal(await cursor(),'grab');
+    await tools.getByRole('button',{name:'Place anchor'}).click();
+    if (size.width===1920) {
+      assert.match(await cursor(),/tool-cursor-aim-[^"]+\.png.*\bcrosshair$/);
+      await page.emulateMedia({ forcedColors:'active' });
+      assert.equal(await cursor(),'crosshair');
+      await page.emulateMedia({ forcedColors:'none' });
+      await viewport.click({ position:{x:50,y:70} });
+    } else {
+      assert.equal(await cursor(),'crosshair');
+      await viewport.tap({ position:{x:50,y:70} });
+    }
+    const [x,y]=(await tools.getByText(/^Anchor \d+, \d+$/).innerText()).match(/\d+/g).map(Number);
+    assert.notDeepEqual([x,y],[32,32]);
+    await viewport.press('ArrowRight');
+    assert.equal(await tools.getByText(`Anchor ${x+1}, ${y}`,{exact:true}).count(),1);
+  }
   await page.getByRole('button',{name:'Name sample outfit',exact:true}).click();
   await page.getByRole('textbox',{name:'Outfit name',exact:true}).fill('Reviewed outfit');
   await page.getByRole('button',{name:'Save sample',exact:true}).click();
@@ -191,7 +222,7 @@ for(const size of sizes) for(const theme of ['dark','light']) {
   await context.close();
 }
 assert.deepEqual(report.errors,[]);assert.deepEqual(report.external,[]);
-report.checks=['48 screen/appearance/viewport combinations without horizontal overflow','Native light/dark color-scheme, persisted choice, source actor canvas unchanged on switch','Themed root/nested scrollbars, native width and forced-color fallback','Stable filtered character identity, palette reset and 44px color picker','Checkbox switch state; keyboard prompt tabs with retained panels','Local file selection, outfit editing, ramp keyboard and popup-to-dialog focus return','Equipment panel navigation rail jump, arrow keys, scroll-spy, sibling tile options, disabled category Random and top toast region','Associated numeric error, joined field marker and aligned heights','44px coarse-pointer playback/compass/mirror targets including narrow portrait and landscape','Native modal bounds and full-width phone sheet, choice keyboard navigation, busy Escape protection, opener return','Help in top layer and nested Escape ordering','Nonmodal API panel permits keyboard exit','Forced colors in both themes, contrast/motion and Chromium reduced-transparency fallbacks','No page errors or external requests'];
+report.checks=['48 screen/appearance/viewport combinations without horizontal overflow','Native light/dark color-scheme, persisted choice, source actor canvas unchanged on switch','Themed root/nested scrollbars, native width and forced-color fallback','Stable filtered character identity, palette reset and 44px color picker','Checkbox switch state; keyboard prompt tabs with retained panels','Local file selection, outfit editing, ramp keyboard and popup-to-dialog focus return','Equipment panel navigation rail jump, arrow keys, scroll-spy, sibling tile options, disabled category Random and top toast region','Associated numeric error, joined field marker and aligned heights','44px coarse-pointer playback/compass/mirror targets including narrow portrait and landscape','Native modal bounds and full-width phone sheet, choice keyboard navigation, busy Escape protection, opener return','Help in top layer and nested Escape ordering','Nonmodal API panel permits keyboard exit','Forced colors in both themes, contrast/motion and Chromium reduced-transparency fallbacks','Canvas tool cursors follow pan and anchor states with keyboard and native fallbacks','No page errors or external requests'];
 } catch(error) { report.result='failed';report.errors.push(String(error));if(activePage&&!activePage.isClosed()){await activePage.screenshot({path:fileURLToPath(new URL(`failure-${engine.name()}.png`,evidence))}).catch(()=>{});report.visibleFailure=await activePage.locator('body').innerText().catch(()=>'Unavailable');}throw error; }
 finally { await browser.close();if(!process.argv.includes('--no-report'))await writeFile(new URL(`../.evidence/verification-${engine.name()}.json`,import.meta.url),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({result:report.result,cases:report.cases.length,checks:report.checks,errors:report.errors},null,2)); }
 
