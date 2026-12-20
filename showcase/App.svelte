@@ -21,6 +21,7 @@
   import RequestFields from './components/RequestFields.svelte';
   import Wardrobe from './components/Wardrobe.svelte';
   import CreationPanel from './components/CreationPanel.svelte';
+  import CanvasTools from './components/CanvasTools.svelte';
   let theme = $state(document.documentElement.dataset.theme);
   const pages = ['Scene', 'Controls', 'Creator', 'Library', 'Feedback', 'Overlays'];
   let page = $state(pages.find(x => x.toLowerCase() === new URLSearchParams(location.search).get('page')) || 'Scene');
@@ -136,6 +137,7 @@
     </div>
     {:else if page==='Library'}
     <div class="catalog-grid">
+      <CanvasTools src={frames[0]} />
       <section class="specimen wardrobe-specimen"><h2>Equipment panel</h2><p class="bu-muted bu-small">Underline tabs, one continuous list with sticky section headers that fade content under them, item tiles and a vertical slot rail that follows the scroll.</p><Wardrobe {items} onnotify={text => topToast = text} /><button class="bu-btn" onclick={() => topToast='Saved to this device. Top-anchored sample toast.'}>Show top toast</button></section>
       <section class="specimen"><h2>Outfits</h2><p class="bu-muted bu-small">Local rows with independent primary and secondary actions.</p>
         {#if outfitName}<div class="bu-list-item"><span><strong>{outfitName}</strong><br /><span class="bu-badge">{wornOutfit?'Current outfit':'Saved on this device · sample'}</span></span><button class="bu-btn" aria-pressed={wornOutfit} onclick={() => wornOutfit=!wornOutfit}>{wornOutfit?'Wearing':'Wear'}</button><button class="bu-btn" data-icon data-variant="quiet" aria-label="Delete sample outfit" onclick={e => showDialog('Delete outfit', e)}><Trash /></button></div>{:else}<p class="bu-muted">No sample outfit saved.</p>{/if}
