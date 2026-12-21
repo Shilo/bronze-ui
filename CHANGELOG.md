@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.4
+
+- Keep the selected fill and border visible while hovering direction controls, selected buttons, choices, and rows.
+
 ## 0.4.3
 
 - Keep disabled primary actions and prices readable in both themes. Use the theme accent for native ranges with base styles or the .bu-range class.

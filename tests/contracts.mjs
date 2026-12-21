@@ -55,7 +55,7 @@ for (const engine of engines) {
   const browser = await engine.launch();
   try {
     for (const width of [900, 320]) for (const theme of ['dark', 'light']) {
-      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
       const errors = []; page.on('pageerror', error => errors.push(error.message));
       await page.goto(base + 'contract.html');
       await page.evaluate(theme => document.documentElement.dataset.theme = theme, theme);
@@ -74,7 +74,7 @@ for (const engine of engines) {
       });
       const style = locator => locator.evaluate(el => {
         const s = getComputedStyle(el), b = el.getBoundingClientRect();
-        return { color: s.color, background: s.backgroundColor, border: s.borderTopWidth, opacity: Number(s.opacity), width: b.width, height: b.height, font: s.fontSize, outline: s.outlineStyle, outlineWidth: s.outlineWidth };
+        return { color: s.color, background: s.backgroundColor, border: s.borderTopWidth, borderColor: s.borderTopColor, opacity: Number(s.opacity), width: b.width, height: b.height, font: s.fontSize, outline: s.outlineStyle, outlineWidth: s.outlineWidth };
       });
       const activeGroup = page.getByRole('region', { name: 'Active action contract' });
       for (const variant of ['quiet', 'outline', 'primary']) {
@@ -107,6 +107,32 @@ for (const engine of engines) {
           await action.evaluate((el, attr) => el.removeAttribute(attr), disabled);
         }
       }
+      if (width === 900) {
+        await page.evaluate(() => {
+          const sample = document.createElement('section');
+          sample.setAttribute('aria-label', 'Selected controls');
+          sample.innerHTML = `
+            <button class="bu-btn" aria-pressed="true">Selected button</button>
+            <button class="bu-btn" data-variant="quiet" aria-pressed="true">Selected quiet button</button>
+            <button class="bu-row" aria-pressed="true">Selected row</button>
+            <div class="bu-choice-group">
+              <button class="bu-btn" role="radio" aria-checked="true">Selected choice</button>
+              <button class="bu-action" data-variant="row" role="menuitemradio" aria-checked="true">Selected character</button>
+            </div>`;
+          document.body.prepend(sample);
+        });
+        const controls = page.getByRole('region', { name: 'Selected controls' });
+        for (const control of await controls.locator('button').all()) {
+          await page.mouse.move(899, 899);
+          const rest = await style(control);
+          await control.hover();
+          const hover = await style(control);
+          const label = await control.textContent();
+          assert.equal(hover.background, rest.background, `${theme} ${label}: selected fill survives hover`);
+          assert.equal(hover.borderColor, rest.borderColor, `${theme} ${label}: selected border survives hover`);
+        }
+        await controls.evaluate(el => el.remove());
+      }
       if (engine === chromium) {
         await page.emulateMedia({ forcedColors: 'active' });
         const action = activeGroup.getByRole('button', { name: 'Active quiet' });
@@ -138,6 +164,17 @@ for (const engine of engines) {
         if (['outline', 'tile', 'field'].includes(variant)) { assert.equal(n.border, '1px'); assert.notEqual(n.background, 'rgba(0, 0, 0, 0)'); assert.notEqual(n.background, p.background); }
         if (variant === 'direction' || variant === 'row') assert.notEqual(n.background, p.background);
         if (variant === 'tab') assert.equal(await pressed.evaluate(el => getComputedStyle(el).borderBottomStyle), 'solid');
+        if (['direction', 'outline', 'tile', 'field', 'row'].includes(variant)) {
+          await normal.hover();
+          const ordinaryHover = await style(normal);
+          assert.notEqual(ordinaryHover.background, n.background, `${theme} ${variant}: ordinary hover shows feedback`);
+          await pressed.hover();
+          const selectedHover = await style(pressed);
+          assert.equal(selectedHover.color, p.color, `${theme} ${variant}: selected text survives hover`);
+          assert.equal(selectedHover.background, p.background, `${theme} ${variant}: selected fill survives hover`);
+          assert.equal(selectedHover.borderColor, p.borderColor, `${theme} ${variant}: selected border survives hover`);
+          assert.notEqual(selectedHover.background, ordinaryHover.background, `${theme} ${variant}: selected and ordinary hover differ`);
+        }
         await page.keyboard.press('Tab'); await normal.focus();
         const f = await style(normal); assert.equal(f.outline, 'solid'); assert.equal(f.outlineWidth, '2px'); assert.equal(f.height, 34);
       }
