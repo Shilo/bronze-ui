@@ -2,7 +2,7 @@
 
 Bronze UI source and adapted PixelDoll components: MIT, copyright 2026 Shilo. The standalone showcase uses prebaked demo sprite frames from the MIT PixelDoll repository and separately generated environment artwork. See showcase/assets/README.md for provenance. Artwork is excluded from the package tarball. Repository licensing records the supplied source terms; it is not a claim that AI-generated images acquire copyright in every jurisdiction.
 
-Lucide is an optional Svelte peer and is bundled into the built showcase. Its ISC and derived Feather MIT notices follow.
+Lucide is an optional Svelte peer and is bundled into the built showcase. The glove cursors in styles/tokens.css adapt its hand and hand-grab icons. Its ISC and derived Feather MIT notices follow.
 
 ISC License
 

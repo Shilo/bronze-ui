@@ -46,6 +46,12 @@ Apple Liquid Glass inspires separation of content and controls, not optical imit
 - Use a border for identifying an input; reserve shadows for elevation. Primary emphasis should be scarce. Disabled opacity is not a usable secondary-text treatment: show the reason nearby and retain context.
 - Keyboard focus uses a 2 px accent outline with 3 px offset. Scrollports need at least 5 px paint room. Do not clip palette selection rings or focus to solve alignment problems.
 
+## Canvas tool cursors
+
+Use `cursor:var(--bu-cursor-grab)`, `var(--bu-cursor-grabbing)` and `var(--bu-cursor-aim)` only on a surface the pointer works on directly: a stage or image that is dragged, held or aimed at. Buttons, links, fields, sliders and resize handles keep the system cursors people know. Each role already names its system fallback, and touch, forced colors and any contrast preference get that fallback alone.
+
+The drawings stay within 32 by 32 px, the largest size every browser shows near a window edge, with the hotspot in the center. They carry their own dark outline because the art below can be any brightness, so one set serves both appearances. Their colors are literals: a cursor image cannot read CSS variables. Pair a cursor with another sign of the tool, since touch and keyboard users never see it.
+
 ## Component and state contract
 
 | Family | Shared recipe / behavior | Required states and rules |
