@@ -15,7 +15,7 @@
 .bu-action:hover:not(:disabled):not([aria-disabled=true]):not(:has(> input:disabled)) { background-color:var(--bu-action-hover); }
 .bu-action:is(:disabled,[aria-disabled=true]) { opacity:.42; cursor:not-allowed; }
 /* Pressed: one tint over whatever the action already shows (quiet, outlined, field or primary), so every variant answers a press. */
-:is(.bu-action,.bu-tile,.bu-tile-more,.bu-frame,select:is(.bu-input,.bu-select)):active:not(:disabled):not([aria-disabled=true]):not(:has(> input:disabled)) { background-image:linear-gradient(var(--bu-action-press),var(--bu-action-press)); }
+:is(.bu-action,.bu-row,.bu-tile,.bu-tile-more,.bu-frame,select:is(.bu-input,.bu-select)):active:not(:disabled):not([aria-disabled=true]):not(:has(> input:disabled)) { background-image:linear-gradient(var(--bu-action-press),var(--bu-action-press)); }
 .bu-action:is([aria-pressed=true],[aria-selected=true],:where([role=radio])[aria-checked=true]) { color:var(--bu-accent); }
 .bu-action[data-variant=primary] { font-weight:600; }
 .bu-action[data-variant=primary] svg { fill:none; stroke:currentColor; }
@@ -157,8 +157,11 @@ textarea.bu-input { min-height:112px; resize:vertical; }
 .bu-segment > input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
 .bu-segment-face { display:flex; align-items:center; justify-content:center; gap:4px; min-height:max(48px,var(--bu-control)); padding:4px; border:1px solid transparent; border-radius:calc(var(--bu-radius-control) - 3px); font-size:var(--bu-small); line-height:1.25; text-align:center; overflow-wrap:anywhere; }
 .bu-segment-face > svg { flex:none; visibility:hidden; }
-.bu-segment > input:hover + .bu-segment-face { background:var(--bu-hover); }
+.bu-segment > input:not(:checked,:disabled):hover + .bu-segment-face { background:var(--bu-hover); }
 .bu-segment > input:checked + .bu-segment-face { background:var(--bu-selected); border-color:var(--bu-accent); }
+.bu-segment:active > input:not(:disabled) + .bu-segment-face { background-image:linear-gradient(var(--bu-action-press),var(--bu-action-press)); }
+.bu-segment > input:disabled { cursor:not-allowed; }
+.bu-segment > input:disabled + .bu-segment-face { opacity:.5; }
 .bu-segment > input:checked + .bu-segment-face > svg { visibility:visible; }
 .bu-segment:focus-within > .bu-segment-face { outline:2px solid var(--bu-focus); outline-offset:-3px; }
 @media (forced-colors:active) {
