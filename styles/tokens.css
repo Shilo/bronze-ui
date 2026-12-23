@@ -80,3 +80,15 @@
   ::-webkit-scrollbar-thumb:hover { background-color:var(--bu-accent); }
 }
 @media (forced-colors:active) { :root { scrollbar-color:auto; } }
+
+/* Canvas tool cursors: an open glove, the same glove closed, and an open-center ring for aiming. The art under the
+   pointer can be any brightness, so one set carries its own outline in both appearances. Touch, forced colors and
+   changed contrast keep the system cursors. Glove shapes derive from Lucide hand and hand-grab (NOTICE.md). */
+:root { --bu-cursor-grab:grab; --bu-cursor-grabbing:grabbing; --bu-cursor-aim:crosshair; }
+@media (hover:hover) and (pointer:fine) and (forced-colors:none) and (prefers-contrast:no-preference) {
+  :root {
+    --bu-cursor-grab:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M10 15V8a2 2 0 0 1 4 0V6a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v6a8 8 0 0 1-3 6.2h-9.5q-1.5-.6-2.7-1.8l-3.6-3.6a2 2 0 0 1 2.8-2.8zM12.5 23.5h10v3h-10z' stroke='%23111317' stroke-width='3.8'/><path d='M10 15V8a2 2 0 0 1 4 0V6a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v6a8 8 0 0 1-3 6.2h-9.5q-1.5-.6-2.7-1.8l-3.6-3.6a2 2 0 0 1 2.8-2.8z' fill='%23f2eee6' stroke='%23f2eee6' stroke-width='1.6'/><path d='M12.5 23.5h10v3h-10z' fill='%23c9a66b' stroke='%23c9a66b' stroke-width='1.6'/><path d='M14 8.5V13m4-4.5V13m4-2.5v3' stroke='%2376562f' stroke-width='1.2'/></svg>") 16 16,grab;
+    --bu-cursor-grabbing:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M10 15v-3a2 2 0 0 1 4 0v-1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3a8 8 0 0 1-3 6.2H13a8 8 0 0 1-5-7.4 2 2 0 0 1 2-1.8zM12.5 23.5h10v3h-10z' stroke='%23111317' stroke-width='3.8'/><path d='M10 15v-3a2 2 0 0 1 4 0v-1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3a8 8 0 0 1-3 6.2H13a8 8 0 0 1-5-7.4 2 2 0 0 1 2-1.8z' fill='%23f2eee6' stroke='%23f2eee6' stroke-width='1.6'/><path d='M12.5 23.5h10v3h-10z' fill='%23c9a66b' stroke='%23c9a66b' stroke-width='1.6'/><path d='M14 12v2.5m4-2.5v2.5m4-1.5v1.5m-12 0V17' stroke='%2376562f' stroke-width='1.2'/></svg>") 16 16,grabbing;
+    --bu-cursor-aim:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3v6m0 14v6M3 16h6m14 0h6' stroke='%23111317' stroke-width='4.2'/><circle cx='16' cy='16' r='7' stroke='%23111317' stroke-width='4.2'/><circle cx='16' cy='16' r='7' stroke='%23f2eee6' stroke-width='2'/><path d='M16 3v6m0 14v6M3 16h6m14 0h6' stroke='%23c9a66b' stroke-width='2'/></svg>") 16 16,crosshair;
+  }
+}

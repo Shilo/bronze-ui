@@ -71,11 +71,13 @@ for(const size of sizes) for(const theme of ['dark','light']) {
     await viewport.scrollIntoViewIfNeeded();
     const cursor=()=>viewport.evaluate(el=>getComputedStyle(el).cursor);
     if (size.width===1920) {
-      assert.match(await cursor(),/tool-cursor-grab-[^"]+\.png.*\bgrab$/);
+      const grab=await cursor();assert.match(grab,/data:image\/svg\+xml.*\b16 16, grab$/);
       const box=await viewport.boundingBox(), x=box.x+box.width/2, y=box.y+box.height/2;
       await page.mouse.move(x,y);
       await page.mouse.down();
-      assert.match(await cursor(),/tool-cursor-grabbing-[^"]+\.png.*\bgrabbing$/);
+      const grabbing=await cursor();assert.match(grabbing,/data:image\/svg\+xml.*\b16 16, grabbing$/);
+      // A drawing the browser cannot decode at the cursor size silently becomes the native cursor.
+      for(const value of [grab,grabbing])assert.deepEqual(await page.evaluate(async src=>{const image=new Image();image.src=src;await image.decode();return [image.naturalWidth,image.naturalHeight];},/"(.+)"/.exec(value)[1]),[32,32]);
       await page.mouse.move(x+24,y);
       assert.equal(await tools.getByText('Offset 0, 0',{exact:true}).count(),1);
       await page.mouse.up();
@@ -83,7 +85,7 @@ for(const size of sizes) for(const theme of ['dark','light']) {
     } else assert.equal(await cursor(),'grab');
     await tools.getByRole('button',{name:'Place anchor'}).click();
     if (size.width===1920) {
-      assert.match(await cursor(),/tool-cursor-aim-[^"]+\.png.*\bcrosshair$/);
+      assert.match(await cursor(),/data:image\/svg\+xml.*\b16 16, crosshair$/);
       await page.emulateMedia({ forcedColors:'active' });
       assert.equal(await cursor(),'crosshair');
       await page.emulateMedia({ forcedColors:'none' });

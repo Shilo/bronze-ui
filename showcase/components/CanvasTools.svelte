@@ -97,10 +97,10 @@
     background: repeating-conic-gradient(var(--bu-hover) 0 25%, var(--bu-canvas) 0 50%) 0 / 16px 16px;
     touch-action: none;
     user-select: none;
-    cursor: grab;
+    cursor: var(--bu-cursor-grab);
   }
-  .canvas-viewport[data-dragging] { cursor: grabbing; }
-  .canvas-viewport[data-mode='anchor'] { cursor: crosshair; }
+  .canvas-viewport[data-dragging] { cursor: var(--bu-cursor-grabbing); }
+  .canvas-viewport[data-mode='anchor'] { cursor: var(--bu-cursor-aim); }
   .canvas-image {
     position: absolute;
     width: 256px;
@@ -119,10 +119,5 @@
     outline: 1px solid var(--bu-canvas);
     border: 2px solid var(--bu-text);
     border-radius: 50%;
-  }
-  @media (hover: hover) and (pointer: fine) and (forced-colors: none) and (prefers-contrast: no-preference) {
-    .canvas-viewport { cursor: url('../assets/tool-cursor-grab.png?no-inline') 12 12, grab; }
-    .canvas-viewport[data-dragging] { cursor: url('../assets/tool-cursor-grabbing.png?no-inline') 12 12, grabbing; }
-    .canvas-viewport[data-mode='anchor'] { cursor: url('../assets/tool-cursor-aim.png?no-inline') 12 12, crosshair; }
   }
 </style>

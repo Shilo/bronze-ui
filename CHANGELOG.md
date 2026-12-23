@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.5
+
+- Add canvas tool cursors as roles: `--bu-cursor-grab`, `--bu-cursor-grabbing` and `--bu-cursor-aim`. An ivory glove with a bronze cuff opens and closes, and an open-center ring aims. They are 32px vector drawings that stay sharp at every pixel density. Touch, forced colors and changed contrast keep the system cursors.
+
 ## 0.4.4
 
 - Keep the selected fill and border visible while hovering direction controls, selected buttons, choices, and rows.
