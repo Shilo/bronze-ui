@@ -83,6 +83,12 @@ select:is(.bu-input,.bu-select) :is(option,optgroup) { color:var(--bu-text); bac
   select:is(.bu-input,.bu-select), select:is(.bu-input,.bu-select)::picker(select) { appearance:base-select; }
   /* base-select lays out as inline-flex; center the value when hosts set a taller fixed height. */
   select:is(.bu-input,.bu-select) { align-items:center; }
+  /* The chevron every other disclosure shows, not the browser's filled triangle. It turns over while the list is open. */
+  select:is(.bu-input,.bu-select)::picker-icon {
+    content:""; flex:none; width:16px; height:16px; background:currentColor; forced-color-adjust:none;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;
+  }
+  select:is(.bu-input,.bu-select):open::picker-icon { rotate:180deg; }
   select:is(.bu-input,.bu-select)::picker(select) {
     color:var(--bu-text); background:var(--bu-field);
     border:1px solid var(--bu-border); border-radius:var(--bu-radius-control);
@@ -246,7 +252,7 @@ textarea.bu-input { min-height:112px; resize:vertical; }
 .bu-swatch-flat[aria-pressed=true] { outline:1px solid var(--bu-accent); outline-offset:3px; }
 .bu-swatch-flat:focus-visible { outline:2px solid var(--bu-focus); outline-offset:3px; }
 .bu-swatch-flat:is(:disabled,[aria-disabled=true]) { opacity:.42; cursor:not-allowed; }
-@media (forced-colors:active) { .bu-swatch-flat { forced-color-adjust:none; border-color:ButtonText; } .bu-swatch-flat[aria-pressed=true] { outline-color:Highlight; } }
+@media (forced-colors:active) { select:is(.bu-input,.bu-select)::picker-icon { background:ButtonText; } .bu-swatch-flat { forced-color-adjust:none; border-color:ButtonText; } .bu-swatch-flat[aria-pressed=true] { outline-color:Highlight; } }
 
 /* Vertical rail tab: icon over a short label. Selection marks the label, not a box; host owns size and order. */
 .bu-action[data-variant=rail] { display:flex; flex-direction:column; align-items:center; gap:3px; color:var(--bu-muted); border-radius:var(--bu-radius-control); text-align:center; }
