@@ -44,6 +44,30 @@ for (const engine of engines) {
           getComputedStyle(selected.querySelector('svg')).visibility === 'visible' &&
           getComputedStyle(unselected.querySelector('svg')).visibility === 'hidden';
       }), `${theme} segments fit and remain distinguishable`);
+      const paint = choice => choice.evaluate(input => {
+        const { backgroundImage, backgroundColor } = getComputedStyle(input.nextElementSibling);
+        return { press: backgroundImage !== 'none', fill: backgroundColor };
+      });
+      await page.mouse.move(0, 0);
+      const rest = await paint(defaultChoice);
+      assert.equal(rest.press, false);
+      await defaultChoice.hover();
+      assert.deepEqual(await paint(defaultChoice), rest, `${theme} selected segment keeps its fill on hover`);
+      for (const choice of [defaultChoice, otherChoice]) {
+        await choice.hover();
+        await page.mouse.down();
+        assert.equal((await paint(choice)).press, true, `${theme} segment answers a press`);
+        await page.mouse.move(0, 0);
+        await page.mouse.up();
+      }
+      await segments.evaluate(group => group.querySelectorAll('input').forEach(input => { input.disabled = true; }));
+      const idle = await paint(otherChoice);
+      await otherChoice.hover({ force: true });
+      await page.mouse.down();
+      assert.deepEqual(await paint(otherChoice), idle, `${theme} disabled segment stays inert`);
+      await page.mouse.up();
+      await segments.evaluate(group => group.querySelectorAll('input').forEach(input => { input.disabled = false; }));
+      assert.deepEqual(await checked(), ['underwear']);
     }
     assert.equal(await page.getByLabel('Form submissions').innerText(), '0');
     console.log(engine.name() + ': segmented selection, focus, and narrow light/dark appearance passed');
