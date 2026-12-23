@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.7
+
+- Draw a select's arrow as the 16px chevron the other disclosure controls use, turned over while its list is open, instead of the browser's filled triangle.
+
 ## 0.4.6
 
 - Give segmented choices and `.bu-row` the same pressed tint as `.bu-action`, and dim a disabled segmented choice, which no longer answers hover or press.
