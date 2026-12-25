@@ -12,12 +12,12 @@
   import ArrowUp from '@lucide/svelte/icons/arrow-up';
   import Flip from '@lucide/svelte/icons/flip-horizontal-2';
   import Person from '@lucide/svelte/icons/person-standing';
-  import { Field } from '@shilo/bronze-ui/svelte';
-  import { Help } from '@shilo/bronze-ui/svelte';
-  import { Dialog } from '@shilo/bronze-ui/svelte';
-  import { Notice, Ring } from '@shilo/bronze-ui/svelte';
+  import { Field } from '@shilobuff/bronze-ui/svelte';
+  import { Help } from '@shilobuff/bronze-ui/svelte';
+  import { Dialog } from '@shilobuff/bronze-ui/svelte';
+  import { Notice, Ring } from '@shilobuff/bronze-ui/svelte';
   import Scene from './components/Scene.svelte';
-  import { ChoiceGroup } from '@shilo/bronze-ui/svelte';
+  import { ChoiceGroup } from '@shilobuff/bronze-ui/svelte';
   import RequestFields from './components/RequestFields.svelte';
   import Wardrobe from './components/Wardrobe.svelte';
   import CreationPanel from './components/CreationPanel.svelte';

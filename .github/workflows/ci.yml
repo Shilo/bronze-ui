@@ -25,6 +25,9 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npm test
+      - name: Check npm publication of the tested archive
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: npm publish --dry-run ".evidence/shilobuff-bronze-ui-${GITHUB_REF_NAME#v}.tgz"
       - run: npx playwright install --with-deps chromium webkit
       - name: Browser contracts
         run: |
@@ -43,7 +46,7 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: package
-          path: .evidence/*.tgz
+          path: .evidence/shilobuff-bronze-ui-*.tgz
           include-hidden-files: true
           if-no-files-found: error
   deploy:
@@ -76,5 +79,12 @@ jobs:
       - name: Publish versioned archive
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" package/*.tgz --repo "$GITHUB_REPOSITORY" --title "Bronze UI $GITHUB_REF_NAME" --notes "MIT CSS-first Bronze theme with native light/dark modes and optional Svelte components. Install the attached npm-compatible archive. Showcase https://shilo.github.io/bronze-ui/"
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          # Keep the GitHub asset URL pattern used by existing archive consumers.
+          archive="shilo-bronze-ui-$version.tgz"
+          mv "package/shilobuff-bronze-ui-$version.tgz" "$archive"
+          gh release create "$GITHUB_REF_NAME" "$archive" --verify-tag --repo "$GITHUB_REPOSITORY" \
+            --title "Bronze UI $GITHUB_REF_NAME" \
+            --notes "Install the attached archive or use \`npm install @shilobuff/bronze-ui@$version\`. See the [install guide](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/README.md#install) to keep existing imports. [Showcase](https://shilo.github.io/bronze-ui/)"
 

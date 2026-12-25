@@ -2,26 +2,38 @@
 
 **Give your app a bronze finish.** A CSS theme and UI component library for game tools, character creators and other web apps, with styled buttons, forms, dialogs and notices, light and dark modes, and optional Svelte 5 components.
 
-**[Live component showcase](https://shilo.github.io/bronze-ui/)** · [Style guide](docs/STYLE-GUIDE.md) · [Releases](https://github.com/Shilo/bronze-ui/releases) · [MIT license](LICENSE)
+**[Live component showcase](https://shilo.github.io/bronze-ui/)** · [Style guide](https://github.com/Shilo/bronze-ui/blob/main/docs/STYLE-GUIDE.md) · [npm](https://www.npmjs.com/package/@shilobuff/bronze-ui) · [Releases](https://github.com/Shilo/bronze-ui/releases) · [MIT license](LICENSE)
 
-## Install from GitHub
-
-Each version is an npm-compatible `.tgz` attached to a [GitHub release](https://github.com/Shilo/bronze-ui/releases). npm downloads and extracts it automatically; no manual unpacking or package-registry login is needed. Bronze UI is not published to the npm registry.
+## Install
 
 ```sh
-npm install https://github.com/Shilo/bronze-ui/releases/download/v0.2.8/shilo-bronze-ui-0.2.8.tgz
+npm install @shilobuff/bronze-ui
 ```
 
-The command saves a versioned URL under `@shilo/bronze-ui` in `package.json`. Commit both `package.json` and `package-lock.json`; the lockfile records the exact archive and its integrity hash. In CI, use `npm ci` to install that locked version.
+The CSS has **zero JavaScript dependencies**. Only the [Svelte components](#optional-svelte-5-components) need the two optional peers.
 
-To update, copy the `.tgz` asset URL from the new release, run `npm install` with that URL, and commit the updated manifest and lockfile. Use the attached `shilo-bronze-ui-*.tgz` package rather than GitHub's automatically generated source archives: the package includes the built Svelte entry and excludes the showcase, tests and development tools. CSS has **zero JavaScript dependencies**.
+### GitHub archives and existing imports
+
+Each [GitHub release](https://github.com/Shilo/bronze-ui/releases) includes a built `.tgz` with CSS, Svelte components and declarations. You can install it directly.
+
+```sh
+npm install https://github.com/Shilo/bronze-ui/releases/download/v0.4.8/shilo-bronze-ui-0.4.8.tgz
+```
+
+Archives through 0.4.7 still use `@shilo/bronze-ui`. Existing pins need no changes. From 0.4.8, the package name is `@shilobuff/bronze-ui` on both channels. To update from an older archive and keep all your current imports, use an npm alias.
+
+```sh
+npm install @shilo/bronze-ui@npm:@shilobuff/bronze-ui@0.4.8
+```
+
+To keep using GitHub with the old imports, update only the archive URL under the existing `@shilo/bronze-ui` key in `package.json` and run `npm install`. Commit the manifest and lockfile together. Run `npm ci` in CI.
 
 ## CSS quick start
 
 An action that opens settings for an enabled feature can use `class="bu-action" data-active="true"` for the normal accent highlight without claiming toggle-button semantics. Empty or `"true"` is active; absent, `"false"` and other values are inactive. The host still supplies the accessible name and real interaction semantics. This state changes only the foreground (and a forced-colors outline), preserves hover/disabled behavior and does not change primary-button contrast. The foreground guarantee covers default, quiet and outlined actions; specialized variants such as rail keep their own descendant-icon styling.
 
 ```js
-import '@shilo/bronze-ui/style.css';
+import '@shilobuff/bronze-ui/style.css';
 ```
 
 ```html
@@ -35,10 +47,10 @@ import '@shilo/bronze-ui/style.css';
 For existing applications, import **tokens + components** and keep your existing page resets/layout:
 
 ```js
-import '@shilo/bronze-ui/tokens.css';
-import '@shilo/bronze-ui/components.css';
+import '@shilobuff/bronze-ui/tokens.css';
+import '@shilobuff/bronze-ui/components.css';
 // Optional: document-wide body/type/icon/reset defaults.
-// import '@shilo/bronze-ui/base.css';
+// import '@shilobuff/bronze-ui/base.css';
 ```
 
 `style.css` opts into all three files. Tokens set root color roles, native color-scheme and transparent-track scrollbars. Component selectors use the `bu-` namespace. `base.css` intentionally changes document typography and native element defaults: do not import it blindly into an established app. Theme state/persistence belong to your application; the showcase demonstrates a single Light mode / Dark mode action.
@@ -67,15 +79,15 @@ npm install svelte@5.57.2 @lucide/svelte@1.61.0
 
 ```svelte
 <script>
-  import { ChoiceGroup, Help } from '@shilo/bronze-ui/svelte';
-  import '@shilo/bronze-ui/style.css';
+  import { ChoiceGroup, Help } from '@shilobuff/bronze-ui/svelte';
+  import '@shilobuff/bronze-ui/style.css';
   let view = $state('Preview');
 </script>
 <ChoiceGroup label="View" options={['Preview', 'Top-down', 'Side-scroller']} bind:value={view} />
 <Help label="View help" text="Preview keeps the character stationary." />
 ```
 
-Exports: `ChoiceGroup`, `Field`, `Help`, `Notice`, `Dialog`, with generated TypeScript declarations and source Svelte exports. Import the shared CSS separately. All internal action buttons use `type="button"`. Choice groups remain keyboard-reachable when initially unselected. For `Dialog`, pass `returnTo={event.currentTarget}` when opening it so pointer activation restores focus consistently in WebKit; otherwise it falls back to the active element. If the opener can be removed, provide a focusable host `<main tabindex="-1">` for the final fallback. Labels, content and actual workflow validation remain consumer responsibilities.
+The Svelte entry exports `ChoiceGroup`, `Field`, `Help`, `Notice`, `Dialog`, `Ring` and `SegmentedControl` with generated TypeScript declarations. Import the shared CSS separately. All internal action buttons use `type="button"`. Choice groups remain keyboard-reachable when initially unselected. For `Dialog`, pass `returnTo={event.currentTarget}` when opening it so pointer activation restores focus consistently in WebKit; otherwise it falls back to the active element. If the opener can be removed, provide a focusable host `<main tabindex="-1">` for the final fallback. Labels, content and actual workflow validation remain consumer responsibilities.
 
 Framework-neutral behaviors are exported from the same entry: `edgeFade` (scroll-edge fades only where more content exists), `stickyFade` (content fades under pinned `.bu-section-head` headers) and `scrollToTop` (jump a section to the top, instant under reduced motion, resolving on `scrollend`) and `fitSelects` (theme selects keep the width of their longest option; attach once near the root). Each returns a cleanup function, so it works with Svelte `{@attach}` or any host lifecycle. Keyboard focus movement (arrows, Home, End) stays with the host:
 
@@ -128,7 +140,7 @@ The showcase is a standalone Vite/Svelte site. Its six sections cover Scene, Con
 
 `styles/` owns reusable CSS; `src/lib/` owns optional Svelte behaviors; `dist/` is generated package output; `showcase/` owns the independent gallery and demo art; `tests/` covers the package/browser contract; `docs/` records design, scope and reviews. Built site, evidence, node_modules and release archives are not committed.
 
-Pull requests run checks, package validation, build and offline browser tests. Main deploys Pages after checks. Tags matching `v*` publish a GitHub release containing the verified npm archive; tags and archives must not be overwritten. No npm token or paid service credentials are required.
+Pull requests run checks, package validation, build and offline browser tests. Main deploys Pages after checks. Tags matching `v*` publish a verified archive on GitHub. A maintainer [publishes that same archive to npm](https://github.com/Shilo/bronze-ui/blob/main/CONTRIBUTING.md#release).
 
 ## License and attribution
 

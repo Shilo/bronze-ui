@@ -101,7 +101,7 @@ With reduced transparency or increased contrast, floating surfaces become opaque
 
 Use native HTML first. Prefer real buttons, labels, details, dialog and popover to recreated generic div controls. Still test labels, focus restoration and custom keyboard behavior: native elements do not solve application state mistakes. [MDN color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme), [WAI dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/), [hover/focus content](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html), [target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html).
 
-## Behaviors (`@shilo/bronze-ui/svelte`)
+## Behaviors (`@shilobuff/bronze-ui/svelte`)
 
 `edgeFade`, `stickyFade`, `scrollToTop` and `fitSelects` are plain DOM functions that return cleanup, usable as Svelte attachments. `fitSelects` measures a hidden copy of each `select.bu-input`/`select.bu-select` with every option chosen and sets `--bu-select-fit`, which the theme applies as a minimum width capped at 100% of the container (and at a host's own pixel `max-width`); it watches the root for new selects and option or text changes, and measures a hidden select once it has a size. Keyboard focus movement is host behavior. `edgeFade` sets `--bu-fade-start` and `--bu-fade-end` on scroll, on resizes of the container or any child, and on content changes. `stickyFade` masks the siblings that follow each header from `inside` px above its lower edge to `outside` px below it, only while the header is pinned, and clears the mask otherwise; each frame reads all geometry before writing, and it corrects for scaled ancestors. `scrollToTop` scrolls a target to the top of its container (smooth, or instant under reduced motion) and resolves on the real `scrollend` (a long safety timeout only; a short delay where `scrollend` is unsupported; immediately when instant), so hosts can suspend scroll-spy during the jump. Forced colors removes both masks; selection outlines and the current header's underline remain.
 
@@ -156,8 +156,8 @@ For an established application, put broad resets in a lower cascade layer than B
 
 ```css
 @layer reset, bronze, app;
-@import '@shilo/bronze-ui/tokens.css' layer(bronze);
-@import '@shilo/bronze-ui/components.css' layer(bronze);
+@import '@shilobuff/bronze-ui/tokens.css' layer(bronze);
+@import '@shilobuff/bronze-ui/components.css' layer(bronze);
 @layer reset { * { box-sizing: border-box; } }
 @layer app { /* deliberate local geometry and appearance overrides */ }
 ```

@@ -1,5 +1,5 @@
 <script>
-  import { edgeFade, stickyFade } from '@shilo/bronze-ui/svelte';
+  import { edgeFade, stickyFade } from '@shilobuff/bronze-ui/svelte';
   let checked = $state('Radio A'), horizontal = $state('One'), filled = $state('Left'), vertical = $state('A'), pressed = $state(0), moreOpen = $state(false);
   const rows = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 </script>

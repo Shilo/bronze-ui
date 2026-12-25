@@ -1,5 +1,5 @@
 <script>
-import {ChoiceGroup,Dialog,Help,Field,Notice,Ring,SegmentedControl,fitSelects} from '@shilo/bronze-ui/svelte';
+import {ChoiceGroup,Dialog,Help,Field,Notice,Ring,SegmentedControl,fitSelects} from '@shilobuff/bronze-ui/svelte';
 import NavigationContract from './components/NavigationContract.svelte';
 import CreationPanel from './components/CreationPanel.svelte';
 let busy=$state(false),regionToast=$state(false);

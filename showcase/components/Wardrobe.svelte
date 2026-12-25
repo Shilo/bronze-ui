@@ -13,7 +13,7 @@
   import Check from '@lucide/svelte/icons/check';
   import EllipsisVertical from '@lucide/svelte/icons/ellipsis-vertical';
   import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
-  import { edgeFade, stickyFade, scrollToTop } from '@shilo/bronze-ui/svelte';
+  import { edgeFade, stickyFade, scrollToTop } from '@shilobuff/bronze-ui/svelte';
   import { arrows } from './arrows.js';
   /** @type {{ items?: {id:string,name:string,thumb:string}[], onnotify?: (text:string)=>void }} */
   let { items = [], onnotify } = $props();

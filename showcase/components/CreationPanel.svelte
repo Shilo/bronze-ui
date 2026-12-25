@@ -6,7 +6,7 @@
   import Plus from '@lucide/svelte/icons/plus';
   import ImagePlus from '@lucide/svelte/icons/image-plus';
   import Lock from '@lucide/svelte/icons/lock';
-  import { edgeFade } from '@shilo/bronze-ui/svelte';
+  import { edgeFade } from '@shilobuff/bronze-ui/svelte';
   import { arrows } from './arrows.js';
   /** @type {{ frames?: string[] }} */
   let { frames = [] } = $props();

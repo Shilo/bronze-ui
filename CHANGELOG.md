@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.8
+
+- Publish Bronze UI to npm as `@shilobuff/bronze-ui`. The CSS, optional Svelte components and export paths are unchanged from 0.4.7. Existing GitHub archive pins still work. See the [install guide](README.md#install) to keep `@shilo/bronze-ui` imports when updating.
+
 ## 0.4.7
 
 - Draw a select's arrow as the 16px chevron the other disclosure controls use, turned over while its list is open, instead of the browser's filled triangle.
